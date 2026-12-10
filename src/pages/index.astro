@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { u } from '../lib/url';
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name,
+  url: new URL(u('/'), Astro.site).href, description: SITE.tagline,
+}];
+---
+<Base title={SITE.name} description="Learn U.S. healthcare EDI from inside the health plan: enrollment, eligibility, prior authorization, claims, adjudication and payment, in plain English and in X12." jsonLd={ld}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Healthcare EDI, from inside the payer</div>
+        <h1>Why was Jane's claim <span class="b">rejected</span>, then <span class="b">denied</span>?</h1>
+        <p>Two different "no" answers, from two different places in the health plan. Follow one claim from the scan to the payment, and learn the business and the X12 behind each step.</p>
+        <a class="btn primary" href={u('/book/prologue/')}>Read the Prologue</a>
+        <a class="btn secondary" href={u('/playbooks/999-accepted-member-not-loaded/')}>Try a playbook</a>
+      </div>
+      <div class="claim-card" aria-label="Jane's claim in seven steps">
+        <ol>
+          <li><span class="d">Mar 3</span><span>Knee MRI at Capitol Imaging, $1,850 billed</span></li>
+          <li><span class="d">Mar 5</span><span><span class="rej">Rejected</span> at the front door: member not found</span></li>
+          <li><span class="d">Mar 9</span><span>ID fixed, resent, <span class="ok">accepted</span></span></li>
+          <li><span class="d">Mar 23</span><span><span class="den">Denied</span>: the approval named another provider</span></li>
+          <li><span class="d">Apr 2</span><span>Appeal filed</span></li>
+          <li><span class="d">Apr 16</span><span><span class="ok">Overturned</span>, reprocessed</span></li>
+          <li><span class="d">Apr 23</span><span><span class="ok">Paid</span> $89.92; Jane owes $522.48</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="page wide">
+    <h2>Two ways to read every page</h2>
+    <div class="cards">
+      <div class="card a">
+        <span class="tag a">Track A · Operations</span>
+        <h3>The business, in plain words</h3>
+        <p>For nurses, billers, claims staff, analysts and anyone new: who does what, which dates matter, and why a claim stops.</p>
+      </div>
+      <div class="card b">
+        <span class="tag b">Track B · X12</span>
+        <h3>The transaction details</h3>
+        <p>For EDI analysts, QA and UAT testers and IT staff: the files, the acknowledgments and how to troubleshoot them.</p>
+      </div>
+      <div class="card n">
+        <span class="tag a">One running case</span>
+        <h3>Jane Rivera's family</h3>
+        <p>Enrollment, eligibility, prior authorization, claims, payment and appeal, followed end to end at one fictional health plan.</p>
+      </div>
+    </div>
+
+    <h2>Start here</h2>
+    <div class="cards">
+      <a class="card n" href={u('/book/prologue/')} style="text-decoration:none;color:inherit">
+        <h3>Prologue: Follow One Claim</h3>
+        <p>Seven hand-offs, two "no" answers, and the three questions to ask about any claim problem.</p>
+        <span class="tag a">Free sample</span>
+      </a>
+      <a class="card b" href={u('/playbooks/999-accepted-member-not-loaded/')} style="text-decoration:none;color:inherit">
+        <h3>Playbook: 999 accepted, member not loaded</h3>
+        <p>The enrollment file passed the front door, but the member never posted. Where to look first.</p>
+        <span class="tag b">Troubleshooting</span>
+      </a>
+      <a class="card a" href={u('/b/1/06/')} style="text-decoration:none;color:inherit">
+        <h3>Chapter 6 companion</h3>
+        <p>Answer key and interview questions for enrollment (834).</p>
+        <span class="tag a">For book readers</span>
+      </a>
+    </div>
+
+    <h2>Coming next</h2>
+    <p>Transaction guides for the 834, 270/271, 278, 837, 276/277 and 835; more troubleshooting playbooks; a code explainer and acronym list; and a dated tracker of federal rules that affect payer EDI. <span class="tag soon">In progress</span></p>
+  </div>
+</Base>

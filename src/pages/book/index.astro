@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { u } from '../../lib/url';
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Book', name: SITE.bookTitle,
+  author: { '@type': 'Person', name: SITE.author }, inLanguage: 'en-US',
+  url: new URL(u('/book/'), Astro.site).href,
+}];
+const parts = [
+  ['I · Foundations', '1–3', 'Insurance and payment models, who is who, HIPAA and the layers of "standard"'],
+  ['II · EDI mechanics', '4–5', 'How an X12 file is built and sent; the acknowledgments that answer it'],
+  ['III · Before the service', '6–8', 'Enrollment (834), eligibility (270/271), prior authorization (278)'],
+  ['IV · The claim', '9–11', 'What a claim carries and its codes, pharmacy claims, the electronic claim (837)'],
+  ['V · Inside the payer', '12–14', 'Adjudication, pricing, coordination of benefits'],
+  ['VI · Status, payment and follow-up', '15–17', 'Claim status (276/277), remittance (835), corrections and appeals'],
+  ['VII · Government reporting', '18–19', 'Medicare Advantage and Medicaid encounters'],
+  ['VIII · Modern context', '20 + capstone', 'APIs and FHIR, then a full trace of a claim problem'],
+];
+---
+<Base title="The book" description={`${SITE.bookTitle}: a payer-side guide to U.S. healthcare EDI, from enrollment to payment, in plain English and X12. Contents, sample chapter and online companions.`} crumbs={[{ name: 'Book', path: '/book/' }]} jsonLd={ld} ogType="book">
+  <div class="page">
+    <div class="kicker">The book · in progress</div>
+    <h1>{SITE.bookTitle}</h1>
+    <p class="lede">A payer-side guide to enrollment, claims adjudication and payment. Each chapter explains the healthcare process in plain English first, then the X12 transaction behind it, following one family's claims from inside a health plan.</p>
+    <p class="meta">By {SITE.author} · Publication planned for 2027 · Title and cover are not final.</p>
+    <div class="notice"><b>Every figure in colour, online.</b> The paperback prints in black and white. The colour figures, practice answer keys and interview questions live on this site, linked by a QR code in each chapter.</div>
+    <a class="btn primary" href={u('/book/prologue/')} style="color:#0c1b2a">Read the Prologue free</a>
+
+    <h2>Contents at a glance</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Chapters</th><th scope="col">What it covers</th></tr></thead>
+      <tbody>{parts.map(([p, c, w]) => <tr><td>{p}</td><td>{c}</td><td>{w}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>Who it is for</h2>
+    <ul>
+      <li><b>Operations:</b> nurses, claims adjudicators, medical billers, provider-side staff.</li>
+      <li><b>Technical:</b> EDI analysts, business analysts, QA/UAT testers, healthcare IT.</li>
+      <li><b>Career changers and interview preppers:</b> every chapter has an online interview Q&amp;A.</li>
+    </ul>
+  </div>
+</Base>

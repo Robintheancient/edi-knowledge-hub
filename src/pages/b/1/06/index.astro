@@ -1,0 +1,78 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { SITE } from '../../../../config';
+import { u } from '../../../../lib/url';
+
+// Items marked held cite X12 element names or code values. They stay offline
+// until the X12 licensing question is settled (see README, "Content rules").
+const practice = [
+  { q: 'Marcus\'s record posted on June 22. Is his June 25 urgent-care visit covered under Jane\'s plan?', track: 'A',
+    a: 'No. Coverage is effective July 1. Eligibility tests the service date (June 25) against the effective date, not the posting date (June 22).' },
+  { q: 'Lone Peak sent Cedar Ridge a 999 "accepted" on December 15, yet Jane was not in the member file on December 16. Name the record that shows where processing stopped, and the team that acts next.', track: 'A',
+    a: 'The enrollment exception report. Enrollment operations confirms the election with Cedar Ridge, configuration maps PPO GOLD to the subgroup, and the held record is reprocessed. Proof that it is fixed: the member file shows coverage from January 1, and a 271 for Leo\'s visit date returns active.' },
+  { q: 'On May 8, a Cedar Ridge file reports March 31 as an employee\'s last covered day. A claim for an April 12 visit was already paid. Which two teams act, and what must be confirmed first?', track: 'A',
+    a: 'Enrollment and claims. First confirm that the March 31 end date is authorized and allowed (a retroactive cancellation can be a prohibited rescission) and check for COBRA. Then claims reviews the April 12 payment by its service date; a March service paid in April would still be covered.' },
+  { q: 'A D-SNP member\'s state file shows Medicaid ended in March, but CMS still shows the member enrolled. Is the member disenrolled on April 1?', track: 'A',
+    a: 'Not necessarily. If the plan determines the member can reasonably be expected to regain Medicaid within six months, it applies its deemed continued eligibility period (30 days to six months) and reconciles the two sources; the member is disenrolled only if Medicaid is not regained in that period.' },
+  { q: 'Leo does not appear in the June 22 change file. What does his absence mean?', track: 'B',
+    a: 'No change. In a change file, absence means nothing happened to that member (subject to the companion guide\'s tier-change rules).' },
+  { q: 'Which two elements tell you Marcus is a newly added spouse?', track: 'B', held: true },
+  { q: 'A monthly full file arrives with 50 fewer active members than last month. What should happen before anyone is termed?', track: 'B', held: true },
+  { q: 'A claim tests coverage dates. Which loops\' dates must both be active, and why can they differ?', track: 'B', held: true },
+  { q: 'Cedar Ridge\'s June 820 pays the correct group total and names no members. One member on the June 834 is "missing" from it. What is the next step, and should anything be terminated?', track: 'A',
+    a: 'Reconcile the 820 to Cedar Ridge\'s June bill and its supporting roster for that group and period. A summary 820 names nobody, so the "missing" member proves nothing, and no termination follows from it.' },
+];
+
+const interview = [
+  { q: 'What is the 834?',
+    a: 'The ASC X12 834 is the Benefit Enrollment and Maintenance transaction set. Under HIPAA the version is 005010X220A1. A plan sponsor uses it to send a payer new enrollments, changes and terminations for subscribers and dependents. It is not the eligibility inquiry; that is the 270/271.' },
+  { q: 'Who sends an 834, and who receives it?',
+    a: 'The sponsor sends it: an employer or its benefits vendor, a union, a state Medicaid agency, or a Marketplace. The payer or TPA receives it. An employer acting as plan sponsor is not a HIPAA covered entity, so it is not required to use X12, but many do.' },
+  { q: 'How do you tell a subscriber from a dependent, and how are they linked?', held: true },
+  { q: 'What are maintenance type codes?', held: true },
+  { q: 'What is the difference between a full file and a change file?', held: true },
+  { q: 'Which dates in the 834 matter, and which one do claims use?', held: true },
+  { q: 'The 999 was accepted, but the member is not in the system. How do you troubleshoot?',
+    a: 'A 999 only tells you the receiver accepted the transaction set at the implementation-check stage. I would check the payer\'s enrollment exception or load report next, then group, subgroup and plan mapping for the effective year, then whether a later file overrode it. In Jane\'s case the plan was not mapped to her subgroup; configuration fixed it and the record was reprocessed.' },
+  { q: 'How does a qualifying life event show up in an 834?', held: true },
+  { q: 'How do the 834 and the 820 relate?',
+    a: 'The 834 says who is covered; the 820, Payroll Deducted and Other Group Premium Payment for Insurance Products, says who was paid for. Billing teams reconcile the two monthly: covered but unpaid goes to billing follow-up, which may end in a nonpayment term under the contract\'s rules, and paid but not covered is often a missed add. A mismatch alone never terminates anyone.' },
+  { q: 'Does Medicare Advantage use the 834?', held: true },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'LearningResource',
+  name: 'Chapter 6 companion: Member Enrollment & Maintenance (834)',
+  author: { '@type': 'Person', name: SITE.author },
+  dateModified: SITE.lastReviewed, isPartOf: { '@type': 'Book', name: SITE.bookTitle },
+}];
+---
+<Base title="Chapter 6 companion: enrollment (834) answer key and interview questions" description="Practice answer key and interview-ready questions for Chapter 6, Member Enrollment & Maintenance (834). Free for book readers, no email needed." crumbs={[{ name: 'Companions', path: '/b/' }, { name: 'Chapter 6', path: '/b/1/06/' }]} jsonLd={ld} ogType="article">
+  <div class="page">
+    <div class="kicker">Online companion · Chapter 6</div>
+    <h1>Member Enrollment &amp; Maintenance (834)</h1>
+    <p class="lede">The practice answer key and interview questions for Chapter 6. Try each question first, then open the answer.</p>
+    <p class="meta">Last reviewed {SITE.lastReviewed} · (A) questions suit every reader; (B) questions use Track B.</p>
+
+    <h2 id="practice-key">Practice answer key</h2>
+    {practice.map((p, i) => (
+      <div class={p.held ? 'qa held' : 'qa'}>
+        <h3>{i + 1}. <span class={`tag ${p.track === 'A' ? 'a' : 'b'}`}>{p.track}</span> {p.q}</h3>
+        {p.held
+          ? <p class="meta">Answer coming soon.</p>
+          : <details class="answer"><summary>Show answer</summary><p>{p.a}</p></details>}
+      </div>
+    ))}
+
+    <h2 id="interview">Interview-ready questions</h2>
+    <p>The 834 questions interviewers ask most, with answers sized for a spoken reply. Say the official term first, then the business reason, then one example.</p>
+    {interview.map((p, i) => (
+      <div class={p.held ? 'qa held' : 'qa'}>
+        <h3>Q{i + 1}. {p.q}</h3>
+        {p.held
+          ? <p class="meta">Answer coming soon.</p>
+          : <details class="answer"><summary>Show model answer</summary><p>{p.a}</p></details>}
+      </div>
+    ))}
+    <div class="notice">Related: <a href={u('/playbooks/999-accepted-member-not-loaded/')}>Playbook: 999 accepted, member not loaded</a></div>
+  </div>
+</Base>

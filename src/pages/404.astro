@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="Page not found" description="This page does not exist. Find chapter companions, playbooks and the book from the home page.">
+  <div class="page">
+    <h1>Page not found</h1>
+    <p>This address does not exist (yet). If you followed a QR code from the book, try the <a href={u('/b/')}>chapter companions list</a>.</p>
+    <p><a href={u('/')}>Go to the home page</a></p>
+  </div>
+</Base>

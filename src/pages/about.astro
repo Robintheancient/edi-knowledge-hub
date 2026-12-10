@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="About" description={`About ${SITE.name} and its author: payer-side healthcare EDI explained from inside the health plan.`} crumbs={[{ name: 'About', path: '/about/' }]}>
+  <div class="page">
+    <h1>About this site</h1>
+    <p class="lede">{SITE.name} explains U.S. healthcare EDI from inside the health plan: how enrollment, eligibility, prior authorization, claims, adjudication, payment and encounter reporting really work, and how the X12 transactions carry them.</p>
+    <p>The author, {SITE.author}, has spent more than twenty years in U.S. healthcare insurance technology, across national and regional payers, working on claims adjudication, enrollment and healthcare EDI.</p>
+    <h2>How the content is made</h2>
+    <p>Drafts are written with AI assistance. The author checks every technical statement, example and business rule, and cites primary sources (federal regulations, CMS guidance and published standards) wherever a rule is stated. Content is vendor-neutral: no proprietary payer systems, screens or data.</p>
+    <h2>Corrections</h2>
+    <p>Found an error? Corrections are welcome and will be dated on the page they affect. A contact form is coming soon.</p>
+  </div>
+</Base>

@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { u } from '../../lib/url';
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'TechArticle',
+  headline: '999 accepted, but the member never loaded',
+  author: { '@type': 'Person', name: SITE.author },
+  dateModified: SITE.lastReviewed,
+  about: 'Benefit enrollment (834) troubleshooting',
+}];
+---
+<Base title="999 accepted, member not loaded: enrollment troubleshooting" description="An 834 enrollment file got a 999 'accepted', but the member never posted. Why the 999 can't prove a member loaded, and the six checks to walk in order." crumbs={[{ name: 'Playbooks', path: '/playbooks/' }, { name: '999 accepted, member not loaded', path: '/playbooks/999-accepted-member-not-loaded/' }]} jsonLd={ld} ogType="article">
+  <article class="page">
+    <div class="kicker">Playbook · Enrollment (834)</div>
+    <h1>999 accepted, but the member never loaded</h1>
+    <p class="lede"><b>The 999 says the file was readable and followed the format rules. It does not say any member was added.</b> When an enrollment file is "accepted" and the member is still missing, the problem is almost always after the front door, in the payer's own load.</p>
+    <p class="meta">Last reviewed {SITE.lastReviewed} · Based on Chapter 6 of the book · All names and data are fictional.</p>
+
+    <h2>The symptom</h2>
+    <p>An employer (the plan sponsor) sends the health plan an enrollment file, the 834 Benefit Enrollment and Maintenance transaction. The plan sends back a 999, the implementation acknowledgment, marked accepted. Days later a provider's eligibility check says the member is not covered, or a claim is rejected because the member can't be found.</p>
+
+    <h2>Why "accepted" is not "loaded"</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">What you have</th><th scope="col">What it proves</th><th scope="col">What it does not prove</th></tr></thead>
+      <tbody>
+        <tr><td>Delivery log or TA1 (interchange acknowledgment)</td><td>The file arrived and its outer envelope could be read</td><td>Anything about the transactions inside</td></tr>
+        <tr><td>999 accepted</td><td>The transaction set passed syntax and implementation-guide checks</td><td>That any member was matched, mapped or posted</td></tr>
+        <tr><td>The payer's enrollment load or exception report</td><td>Which records posted and which were held, with a reason</td><td>That what posted is correct</td></tr>
+        <tr><td>A 271 eligibility response for the date of service</td><td>What a provider will see</td><td>Why it looks that way</td></tr>
+      </tbody>
+    </table></div>
+    <p>Enrollment has no claim-level acknowledgment like the 277CA used for claims. Load errors usually come back as the payer's own reports or a call from enrollment operations, so the evidence you need lives inside the payer.</p>
+
+    <h2>Walk down until the first "no"</h2>
+    <ol class="triage">
+      <li><b class="q">Did the file arrive?</b><span class="ev">Evidence: delivery logs, TA1.</span><span class="who">If no: trading-partner support; the sender resends.</span></li>
+      <li><b class="q">Was the transaction accepted?</b><span class="ev">Evidence: the 999.</span><span class="who">If no: the EDI team reads the errors; the sender corrects and resends.</span></li>
+      <li class="stop"><b class="q">Did the member load?</b><span class="ev">Evidence: the payer's enrollment exception or load report.</span><span class="who">If no: enrollment operations works the exception. <b>This is where most "999 accepted" cases stop.</b></span></li>
+      <li><b class="q">Did it load correctly?</b><span class="ev">Evidence: the member's record compared with what the file sent (relationship, plan, dates).</span><span class="who">If no: enrollment or configuration fixes the record and reprocesses.</span></li>
+      <li><b class="q">Was it the right file, in the right order?</b><span class="ev">Evidence: change file or full file, sequence, and whether a later file overrode this one.</span><span class="who">If no: confirm scope with the sponsor, reconcile, then replay.</span></li>
+      <li><b class="q">Is the source data right?</b><span class="ev">Evidence: the sponsor's own record of the election.</span><span class="who">If no: the sponsor corrects it and sends a change.</span></li>
+    </ol>
+    <p>If every answer is yes, check the eligibility feed and the 271 the provider received.</p>
+
+    <h2>The usual causes at step 3</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Cause</th><th scope="col">What you see</th><th scope="col">Usual fix</th></tr></thead>
+      <tbody>
+        <tr><td>Plan, group or subgroup not set up for the effective year</td><td>Record held: plan option not found for that group</td><td>Confirm the election with the sponsor, fix the mapping, reprocess</td></tr>
+        <tr><td>Dependent can't be matched to a subscriber</td><td>Orphan dependent held</td><td>Match on subscriber ID plus name and birth date; ask the sponsor</td></tr>
+        <tr><td>A change arrived before the add</td><td>Change held for an unknown member</td><td>Process in sequence; retry the held change after the add</td></tr>
+        <tr><td>Possible duplicate person</td><td>Held for identity review</td><td>Investigate before any merge; check claims and accumulators</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Jane's near miss</h2>
+    <p>On December 15, Cedar Ridge Logistics sent Lone Peak Health Plan an enrollment file with Jane Rivera's new PPO GOLD election. Lone Peak's 999 said accepted. On December 16, Jane was still not in the member file. Lone Peak's enrollment exception report showed why: PPO GOLD had not been set up for Jane's subgroup for 2027, so the record was held. Enrollment operations confirmed the election with Cedar Ridge, configuration mapped the plan, and the held record was reprocessed. Proof that it was fixed: the member file showed coverage from January 1, and an eligibility check returned active.</p>
+
+    <h2>Prevent it next time</h2>
+    <ul>
+      <li>Before open enrollment, confirm that every plan option is set up for every subgroup for the new year.</li>
+      <li>Review the exception report every day the files arrive, not just the 999s.</li>
+      <li>For QA and UAT, test an unmapped plan option: confirm it is held, fix the mapping, and confirm it posts exactly once.</li>
+    </ul>
+
+    <div class="notice">Payers differ in how they name and route load exceptions. Check your trading-partner agreement and companion guide. <a href={u('/b/1/06/')}>Chapter 6 companion</a> · <a href={u('/book/prologue/')}>Prologue</a></div>
+  </article>
+</Base>
