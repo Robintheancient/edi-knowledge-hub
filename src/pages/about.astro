@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+import { u } from '../lib/url';
 ---
 <Base title="About" description={`About ${SITE.name} and its author: payer-side healthcare EDI explained from inside the health plan.`} crumbs={[{ name: 'About', path: '/about/' }]}>
   <div class="page">
@@ -11,9 +12,9 @@ import { SITE } from '../config';
     <p>This site is a preview. Content is in draft and may change before the book is published, and search engines are asked not to index it yet.</p>
     <h2>How the content is made</h2>
     <p>Drafts are written with AI assistance. The author checks every technical statement, example and business rule, and cites primary sources (federal regulations, CMS guidance and published standards) wherever a rule is stated. Content is vendor-neutral: no proprietary payer systems, screens or data.</p>
-    <h2>Corrections and contact</h2>
+    <h2 id="contact">Corrections and contact</h2>
     {SITE.contactEmail
-      ? <p>Found an error, or have a question about rights or permissions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Corrections are dated on the page they affect.</p>
-      : <p>Found an error, or have a question about rights or permissions? A contact address is coming soon. Corrections will be dated on the page they affect.</p>}
+      ? <p>Found an error, or have a question about rights or permissions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Corrections are dated on the page they affect and in the <a href={u('/changes/')}>change log</a>. Never include patient or member information.</p>
+      : <p>Found an error, or have a question about rights or permissions? A contact address is coming soon. Corrections will be dated on the page they affect and in the <a href={u('/changes/')}>change log</a>.</p>}
   </div>
 </Base>

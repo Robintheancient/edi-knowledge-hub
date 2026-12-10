@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlaybookHead from '../../components/PlaybookHead.astro';
+import Triage from '../../components/Triage.astro';
+import StackTable from '../../components/StackTable.astro';
+import Term from '../../components/Term.astro';
+import { SITE } from '../../config';
+import { u } from '../../lib/url';
+import { jane } from '../../data/jane';
+
+const title = '835 received, deposit doesn\'t match';
+const path = '/playbooks/835-received-deposit-unmatched/';
+const ld = [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, author: { '@type': 'Person', name: SITE.author }, dateModified: SITE.lastReviewed, about: 'Remittance and payment posting troubleshooting' }];
+const money = (n: number) => `$${n.toFixed(2)}`;
+const steps = [
+  { q: 'Is there an 835 for this deposit?', evidence: 'the trace number on the bank deposit matched to the 835.', no: 'ask the payer for the 835; check where it is being sent.', unknown: 'look up the trace number in your remittance mailbox and clearinghouse.' },
+  { q: 'Does the 835\'s total payment equal the deposit?', evidence: 'the payment total on the 835 and the bank amount.', no: 'look for a returned, split or combined payment.', unknown: 'ask the bank for the deposit detail.' },
+  { q: 'Do the claims plus any provider-level adjustments add up to the total?', evidence: 'each claim\'s payment, and any adjustment not tied to a claim.', no: 'post each provider-level adjustment to its own account, linked to the claim it names.', stop: 'Jane\'s deposit is explained here.', unknown: 'list every claim and adjustment on the 835.' },
+  { q: 'Is every claim posted, reversals included?', evidence: 'reversed claims and their replacements on the same 835.', no: 'post the reversal first, then the new claim.', unknown: 'compare the 835 to your posting batch.' },
+  { q: 'Do the lines balance?', evidence: 'each line\'s charge minus adjustments equals its payment.', no: 'question the file before posting.', unknown: 'run your system\'s line-balance report.' },
+  { q: 'Is only the patient\'s share billed to the patient?', evidence: 'which adjustments are the patient\'s responsibility.', no: 'fix the posting map; refund the patient.', unknown: 'review how each adjustment group is posted.' },
+];
+---
+<Base title={title} description="The 835 arrived but the bank deposit is a different amount. How to find the provider-level adjustment, reversal or split payment that explains the gap." crumbs={[{ name: 'Playbooks', path: '/playbooks/' }, { name: title, path }]} jsonLd={ld} ogType="article">
+  <article class="page">
+    <PlaybookHead title={title} area="Remittance (835) and payment" chapter="Chapter 16">
+      <p class="lede"><b>One deposit can pay many claims, and it can also take money back.</b> When the <Term slug="eft">deposit</Term> and the claim you expected don't match, start from the deposit, find its <Term slug="835" />, and walk down until the first number that disagrees.</p>
+    </PlaybookHead>
+
+    <h2>The symptom</h2>
+    <p>The biller expected one amount for a claim and found a different deposit. Or a deposit arrived with no remittance, or a remittance arrived with no deposit.</p>
+
+    <h2>Common gaps</h2>
+    <StackTable caption="Common gaps" head={['What you see', 'Usual cause', 'Usual fix']} rows={[
+      ['Deposit, no 835', 'The 835 went to an old clearinghouse or mailbox', 'Request the 835; update remittance enrollment'],
+      ['835, no deposit', 'Payment returned after a bank change, or paid by check', 'Update payment enrollment; ask for a reissue'],
+      ['Deposit short or long', 'A provider-level adjustment such as a recovery or interest', 'Post it to its own account, linked to the claim it names'],
+      ['Claim posted twice', 'The new claim was posted before the reversal', 'Post the reversal first'],
+      ['Patient billed too much', 'Every adjustment treated as patient balance', 'Map contractual write-offs correctly; refund'],
+    ]} />
+
+    <h2>Walk down until the first "no"</h2>
+    <Triage steps={steps} allYes="If every answer is yes, the posting is right." />
+
+    <h2>Jane's claim</h2>
+    <p>Dana expected {money(jane.paid)} from Lone Peak for Jane's MRI on April 23 and found a deposit of {money(jane.deposit)}. The deposit and the 835 carried the same trace number. The 835 showed the reversal of the denied claim, the new paid claim for {money(jane.paid)}, and a <Term slug="provider-level-adjustment" /> taking back {money(jane.recovery)} for an earlier overpayment on another Capitol patient's claim, which Lone Peak had notified Capitol about in writing on March 2. {money(jane.paid)} minus {money(jane.recovery)} is {money(jane.deposit)}. Dana posted the {money(jane.paid)} to Jane's claim and the {money(jane.recovery)} recovery to the other patient's claim.</p>
+
+    <h2>Prevent it next time</h2>
+    <ul>
+      <li>Post from the 835, not from the deposit amount.</li>
+      <li>Keep remittance and payment enrollment up to date whenever the clearinghouse or bank account changes.</li>
+      <li>Track recovery notices so adjustments can be matched when they arrive.</li>
+    </ul>
+
+    <div class="notice">Related: <a href={u('/playbooks/retro-termination-after-payment/')}>retroactive termination after payment</a> · <a href={u('/playbooks/authorization-approved-claim-denied/')}>authorization approved, claim denied</a></div>
+  </article>
+</Base>

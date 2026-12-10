@@ -19,6 +19,9 @@ npm run build && npm run check:links
 | `src/config.ts` | Site name, pen name, book title, `noindex` switch. Change names here only. |
 | `src/layouts/Base.astro` | Head (SEO, canonical, CSP meta, JSON-LD), header, footer notices |
 | `src/pages/` | One file per page. `b/1/NN/` = permanent chapter companion addresses used by the book's QR codes |
+| `src/data/jane.ts` | Single source for Jane's claim facts (timeline, playbooks). Update from the master case file |
+| `src/data/glossary.ts` + `src/components/Term.astro` | Plain-English glossary and tap-to-open definitions (HTML popover, no script) |
+| `src/data/playbooks.ts` | Playbook list for the index page |
 | `src/content/*.html` + `src/styles/chapters/*.css` | Imported book chapters (generated, see below) |
 | `scripts/import_chapter.py` | Imports a reviewed chapter HTML and strips editorial notes, `[VERIFY]` tags and draft sections |
 | `scripts/check-dist.mjs` | CI gate: one H1, title, description, canonical, no editorial tags, no third-party scripts, every internal link and #anchor resolves |

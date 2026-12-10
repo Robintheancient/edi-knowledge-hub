@@ -2,6 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import { SITE } from '../../../../config';
 import { u } from '../../../../lib/url';
+import Term from '../../../../components/Term.astro';
 
 // Answers are written in plain English: no X12 element names or code values
 // until the X12 licensing question is settled (see README, "Content rules").
@@ -62,15 +63,39 @@ const ld = [{
     <p class="lede">The practice answer key and interview questions for Chapter 6. Try each question first, then open the answer.</p>
     <p class="meta">Last reviewed {SITE.lastReviewed} · (A) questions suit every reader; (B) questions use Track B. Each question has its own link, for example <code>#p4</code> or <code>#q7</code>.</p>
 
+    <h2 id="summary">Chapter summary</h2>
+    <div class="comp-summary">
+      <p>The <Term slug="834" /> is how a <Term slug="plan-sponsor" /> tells a health plan who is covered, on which plan, and from when. Chapter 6 follows Jane Rivera's enrollment from her election in November to the front desk in January, including the near miss: the file was accepted on December 15, but her coverage didn't post until the plan mapping was fixed.</p>
+      <ul>
+        <li>An accepted file is not a loaded member. Check the payer's <Term slug="exception-report" />.</li>
+        <li>Coverage starts on the effective date, not the date the file posted.</li>
+        <li>In a change file, a missing member means "no change." In a full file, it may mean much more.</li>
+        <li>Premium (the 820) and enrollment (the 834) are reconciled, but a mismatch alone is not a reason to end coverage.</li>
+      </ul>
+    </div>
+    <p class="meta">Color figures for this chapter will be added when the chapter is final. Terms: see the <a href={u('/glossary/')}>glossary</a>.</p>
+
+    <section class="practice" aria-labelledby="practice-key">
     <h2 id="practice-key">Practice answer key</h2>
+    <div class="comp-tools">
+      <fieldset>
+        <legend>Show</legend>
+        <input type="radio" name="track" id="f-all" checked /><label for="f-all">All</label>
+        <input type="radio" name="track" id="f-a" /><label for="f-a">A · Operations</label>
+        <input type="radio" name="track" id="f-b" /><label for="f-b">B · X12</label>
+      </fieldset>
+      <button type="button" id="toggle-all" aria-pressed="false" hidden>Expand all</button>
+    </div>
     {practice.map((p, i) => (
-      <div class={p.held ? 'qa held' : 'qa'} id={`p${i + 1}`}>
+      <div class={p.held ? 'qa held' : 'qa'} id={`p${i + 1}`} data-track={p.track}>
         <h3><a class="anchor" href={`#p${i + 1}`} aria-label={`Link to practice question ${i + 1}`}>{i + 1}.</a> <span class={`tag ${p.track === 'A' ? 'a' : 'b'}`}>{p.track}</span> {p.q}</h3>
         {p.held
           ? <p class="meta">Answer coming soon.</p>
           : <details class="answer"><summary>Show answer</summary><p>{p.a}</p></details>}
       </div>
     ))}
+
+    </section>
 
     <h2 id="interview">Interview-ready questions</h2>
     <p>The 834 questions interviewers ask most, with answers sized for a spoken reply. Say the official term first, then the business reason, then one example.</p>
@@ -82,6 +107,7 @@ const ld = [{
           : <details class="answer"><summary>Show model answer</summary><p>{p.a}</p></details>}
       </div>
     ))}
-    <div class="notice">Related: <a href={u('/playbooks/999-accepted-member-not-loaded/')}>Playbook: 999 accepted, member not loaded</a></div>
+    <div class="notice">Related playbooks: <a href={u('/playbooks/999-accepted-member-not-loaded/')}>999 accepted, member not loaded</a> · <a href={u('/playbooks/retro-termination-after-payment/')}>retroactive termination after payment</a></div>
   </div>
+  <script is:inline src={u('/js/companion.js')} defer></script>
 </Base>

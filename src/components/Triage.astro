@@ -1,0 +1,18 @@
+---
+// Ordered "walk down until the first no" checklist with yes / no / unknown.
+interface Step { q: string; evidence: string; no: string; unknown: string; stop?: string }
+interface Props { steps: Step[]; allYes: string }
+const { steps, allYes } = Astro.props;
+---
+<p>A yes moves you to the next check. A no tells you who acts. If you don't know, the "If unknown" line says where to look.</p>
+<ol class="triage">
+  {steps.map((s) => (
+    <li class={s.stop ? 'stop' : undefined}>
+      <b class="q">{s.q}</b>
+      <span class="ev">Evidence: {s.evidence}</span>
+      <span class="who">If no: {s.no}{s.stop && <> <b>{s.stop}</b></>}</span>
+      <span class="unk">If unknown: {s.unknown}</span>
+    </li>
+  ))}
+</ol>
+<p>{allYes}</p>
