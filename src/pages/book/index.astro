@@ -27,13 +27,15 @@ const parts = [
         <h1>{SITE.bookTitle}</h1>
         <p class="lede"><b>{SITE.bookSubtitle}.</b> Follow the Rivera family from enrollment through a claim, an appeal and payment. Each chapter explains the business decision in plain English, then shows how to trace it through the EDI transactions and the payer's own records.</p>
         <p class="meta">By {SITE.author} · Publication planned for 2027</p>
-        <a class="btn primary light" href={u('/book/prologue/')}>Read free sample</a>
-        <a class="btn outline" href={u('/b/')}>Explore companions</a>
       </div>
       <figure>
         <img src={u('/cover-provisional.webp')} width="720" height="571" alt={`Provisional cover of ${SITE.bookTitle}: two tracks, Operations and X12 transactions, run from enrollment to payment.`} loading="eager" decoding="async" />
         <figcaption>Provisional cover. Final design may change.</figcaption>
       </figure>
+      <div class="book-cta">
+        <a class="btn primary light" href={u('/book/prologue/')}>Read free sample</a>
+        <a class="btn outline" href={u('/b/')}>Explore companions</a>
+      </div>
     </div>
 
     <h2>What you will be able to do</h2>
