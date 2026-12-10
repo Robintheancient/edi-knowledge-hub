@@ -1,0 +1,159 @@
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<defs>
+<pattern height="6" id="hatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><rect fill="#fff" height="6" width="6"></rect><line stroke="#9ca3af" stroke-width="2.2" x1="0" x2="0" y1="0" y2="6"></line></pattern>
+<pattern height="6" id="hatchA" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><rect fill="#fff4e5" height="6" width="6"></rect><line stroke="#b45309" stroke-width="2" x1="0" x2="0" y1="0" y2="6"></line></pattern>
+<marker id="ar" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#4b5563"></path></marker>
+<marker id="arA" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#b45309"></path></marker>
+<marker id="arT" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#115e59"></path></marker>
+<marker id="arN" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#1e3a8a"></path></marker>
+</defs>
+</svg>
+<div class="book">
+
+<div class="kicker">Prologue</div>
+<h1>Follow One Claim</h1>
+<h2 class="open" id="front-desk">March 5, 2027, 6:15 p.m., "rejected"</h2>
+<p>At 6:15 on a Friday evening, Dana, the biller at Capitol Imaging, sees one word beside Jane Rivera's knee scan claim: <i>rejected</i>.</p>
+<p>She opens the claim acknowledgment. Lone Peak Health Plan could not find the member. Dana compares the ID on the claim with the ID on Jane's member card, and a zero is missing:</p>
+<div class="tw keep"><table aria-label="Member ID on the claim compared with the member card" class="compact">
+<thead><tr><th scope="col">Source</th><th scope="col">Member ID</th></tr></thead><tbody>
+<tr><th scope="row">Claim sent March 5</th><td><code>9000_0123</code> (8 digits: one zero missing at the mark)</td></tr>
+<tr><th scope="row">Jane's member card</th><td><code>900000123</code> (9 digits)</td></tr>
+</tbody></table></div>
+<p>On March 9, Dana sends the claim again with the correct ID. This time Lone Peak accepts it for review and gives it a claim number. Two weeks later the plan <i>denies</i> payment: the approval (prior authorization) for Jane's MRI (magnetic resonance imaging) scan named a different imaging provider.</p>
+<p>Dana fixed the first problem by changing one digit. What evidence would she need to challenge the second decision?</p>
+<p class="lede"><b>This prologue follows Jane's MRI claim from the scan to the payment in seven steps.</b> At each step it shows what Capitol saw, who acted next, and which number tracked the claim. We'll return to this claim throughout the book as we learn how coverage, billing and payment fit together.</p>
+<nav aria-label="Prologue sections" class="jump"><a href="#p-1">The journey</a><a href="#p-2">Seven hand-offs</a><a href="#p-3">Rejected vs denied</a><a href="#p-r">Whose rule</a><a href="#p-q">Three questions</a><a href="#p-4">Book map</a></nav>
+
+<p class="fic">Jane Rivera, her family, the providers and the health plans in this book are fictional. All identifiers and transaction excerpts are synthetic teaching examples: do not send them to a live system. Plan rules and trading-partner requirements vary.</p>
+<h2 id="p-1">The claim's journey</h2>
+<figure class="lane">
+<svg aria-label="Swimlane of Jane's MRI claim: scan March 3; claim rejected at the front door March 5; Dana corrects the ID and resends; claim accepted March 9 with claim number 27068000451; denied in adjudication March 23 with reason 296 (approval names another provider), remittance March 26; Capitol appeals April 2; appeal overturned April 16 with new claim number 27106000233; payment April 23, 89.92 dollars." role="img" viewbox="0 0 720 324">
+<g font-family="Segoe UI,system-ui,sans-serif">
+<rect fill="#f9fafb" height="76" width="720" x="0" y="10"></rect>
+<line stroke="#d5d9de" x1="0" x2="720" y1="86" y2="86"></line>
+<text fill="#111827" font-size="13" font-weight="700" x="10" y="44">Capitol</text><text fill="#5b6470" font-size="13" x="10" y="62">provider</text>
+<line stroke="#d5d9de" x1="0" x2="720" y1="162" y2="162"></line>
+<text fill="#111827" font-size="13" font-weight="700" x="10" y="120">Front door</text><text fill="#5b6470" font-size="13" x="10" y="138">payer intake</text>
+<rect fill="#f9fafb" height="76" width="720" x="0" y="162"></rect>
+<line stroke="#d5d9de" x1="0" x2="720" y1="238" y2="238"></line>
+<text fill="#111827" font-size="13" font-weight="700" x="10" y="196">Decision</text><text fill="#5b6470" font-size="13" x="10" y="214">adjudication</text>
+<line stroke="#d5d9de" x1="0" x2="720" y1="314" y2="314"></line>
+<text fill="#111827" font-size="13" font-weight="700" x="10" y="272">Money</text><text fill="#5b6470" font-size="13" x="10" y="290">835, deposit</text>
+<line stroke="#d5d9de" x1="112" x2="112" y1="10" y2="314"></line>
+<path d="M160 75V124H203" fill="none" marker-end="url(#arA)" stroke="#b45309" stroke-dasharray="5 3" stroke-width="1.4"></path>
+<path d="M276 124H294" fill="none" marker-end="url(#ar)" stroke="#4b5563" stroke-width="1.4"></path>
+<path d="M332 151V200H375" fill="none" marker-end="url(#arA)" stroke="#b45309" stroke-dasharray="5 3" stroke-width="1.4"></path>
+<path d="M418 173V48H461" fill="none" marker-end="url(#ar)" stroke="#4b5563" stroke-width="1.4"></path>
+<path d="M504 75V200H547" fill="none" marker-end="url(#ar)" stroke="#4b5563" stroke-width="1.4"></path>
+<path d="M590 227V276H633" fill="none" marker-end="url(#ar)" stroke="#4b5563" stroke-width="1.4"></path>
+<rect fill="#fff" height="54" rx="7" stroke="#4b5563" stroke-width="1.5" width="80" x="120" y="21"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="160" y="39">Scan</text><text x="160" y="54">$1,850</text><text fill="#5b6470" x="160" y="69">1 · Mar 3</text></g>
+<rect fill="#fff4e5" height="54" rx="7" stroke="#b45309" stroke-dasharray="5 3" stroke-width="2" width="70" x="206" y="97"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="241" y="115">Rejected</text><text x="241" y="130">277CA</text><text fill="#5b6470" x="241" y="145">2 · Mar 5</text></g>
+<rect fill="#e8edfb" height="54" rx="7" stroke="#1e3a8a" stroke-width="1.8" width="76" x="296" y="97"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="334" y="115">Accepted</text><text x="334" y="130">ID fixed</text><text fill="#5b6470" x="334" y="145">3 · Mar 9</text></g>
+<rect fill="#fff4e5" height="54" rx="7" stroke="#b45309" stroke-dasharray="5 3" stroke-width="2" width="80" x="378" y="173"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="418" y="191">Denied</text><text x="418" y="206">reason 296</text><text fill="#5b6470" x="418" y="221">4 · Mar 23</text></g>
+<rect fill="#fff" height="54" rx="7" stroke="#4b5563" stroke-width="1.5" width="80" x="464" y="21"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="504" y="39">Appeal</text><text x="504" y="54">filed</text><text fill="#5b6470" x="504" y="69">5 · Apr 2</text></g>
+<rect fill="#e8edfb" height="54" rx="7" stroke="#1e3a8a" stroke-width="1.8" width="80" x="550" y="173"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="590" y="191">Overturned</text><text x="590" y="206">new number</text><text fill="#5b6470" x="590" y="221">6 · Apr 16</text></g>
+<rect fill="#e8edfb" height="54" rx="7" stroke="#1e3a8a" stroke-width="1.8" width="80" x="636" y="249"></rect>
+<g fill="#111827" font-size="13" text-anchor="middle"><text font-weight="700" x="676" y="267">Paid</text><text x="676" y="282">$89.92</text><text fill="#5b6470" x="676" y="297">7 · Apr 23</text></g>
+</g></svg>
+<ol class="mstack">
+<li><b>1 · Mar 3 · Capitol</b>Scan, $1,850 billed</li>
+<li class="bad"><b>2 · Mar 5 · Front door</b>Rejected on the 277CA (claim acknowledgment)</li>
+<li class="good"><b>3 · Mar 9 · Front door</b>Dana corrects the ID and resends; accepted</li>
+<li class="bad"><b>4 · Mar 23 · Decision</b>Denied, reason 296; $0 remittance Mar 26</li>
+<li><b>5 · Apr 2 · Capitol</b>Appeal filed</li>
+<li class="good"><b>6 · Apr 16 · Decision</b>Overturned; reprocessed</li>
+<li class="good"><b>7 · Apr 23 · Money</b>Paid $89.92</li>
+</ol><figcaption><b>Figure P.1</b> Two "no" answers in different places: a rejection before adjudication (step 2) and a denial after review (step 4). The numbers match the table below.</figcaption></figure>
+<h2 id="p-2">Seven hand-offs</h2>
+<p><b>Before the scan.</b> On February 25, Lone Peak approves the MRI for Bluebonnet Orthopedics, where Jane's surgeon planned the scan (approval LPA270417). On February 26 Jane books the scan at Capitol Imaging instead, which is closer to her work and has an earlier slot. Nobody asks Lone Peak to move the approval to Capitol. That missed step is the start of the denial.</p>
+<div class="tw wide"><table aria-label="Seven hand-offs of Jane's MRI claim">
+<thead><tr><th scope="col">#</th><th scope="col">Date</th><th scope="col">What happened (what Capitol saw)</th><th scope="col">Who acts next</th><th scope="col">Number to keep</th></tr></thead><tbody>
+<tr><td>1</td><td>Mar 3</td><td>Capitol scans Jane's knee and bills $1,850 (a completed visit)</td><td>Dana, to bill</td><td>Capitol's claim number CIC2703030081</td></tr>
+<tr><td>2</td><td>Mar 5</td><td>Claim <b>rejected</b> before adjudication: member not found (a rejection on the 277CA, the claim acknowledgment)</td><td>Dana: fix the ID and resend</td><td>CIC2703030081 and the file's control number; no payer claim number</td></tr>
+<tr><td>3</td><td>Mar 9</td><td>New claim with the fixed ID accepted into adjudication (an acceptance with a payer claim number)</td><td>Lone Peak's claims system</td><td>Payer claim number 27068000451</td></tr>
+<tr><td>4</td><td>Mar 23<br/>(remittance Mar 26)</td><td>Claim <b>denied</b>: the approval names Bluebonnet, not Capitol (claim status, then the 835 with $0 paid and reason 296 on Mar 26)</td><td>Dana: gather the approval, the order and the scheduling note</td><td>27068000451</td></tr>
+<tr><td>5</td><td>Apr 2</td><td>Capitol files a provider appeal (an appeal acknowledgment)</td><td>Lone Peak's appeals team</td><td>Appeal LP-APL-27-0388, linked to 27068000451</td></tr>
+<tr><td>6</td><td>Apr 16</td><td>Appeal overturned; the approval is moved to Capitol and the claim is reprocessed (a new decision)</td><td>Lone Peak: pay</td><td>At Lone Peak, a new claim number, 27106000233; the old one is reversed, not lost. Some payers adjust the original claim instead</td></tr>
+<tr><td>7</td><td>Apr 23</td><td>Lone Peak pays $89.92; Jane owes $522.48 (the 835 and a bank deposit that can cover many claims)</td><td>Dana: match the 835 to the deposit, then bill Jane</td><td>835 trace EFT2704230031, which also appears on the deposit</td></tr>
+</tbody></table></div>
+<p class="meta">Where each step is taught: 1 in Chapter 9 · 2 and 3 in Chapters 5 and 11 · 4 in Chapters 12, 15 and 16 · 5 in Chapter 17 · 6 in Chapters 12 and 17 · 7 in Chapters 13 and 16.</p>
+<ol aria-label="Seven hand-offs, as a list" class="mstack wide-alt">
+<li><b>1 · Mar 3 · Scan</b>Capitol bills $1,850. Keep: CIC2703030081. Chapter 9.</li>
+<li class="bad"><b>2 · Mar 5 · Rejected</b>Member not found, on the 277CA. Dana fixes the ID and resends. No payer claim number. Chapters 5, 11.</li>
+<li class="good"><b>3 · Mar 9 · Accepted</b>Payer claim number 27068000451. Chapters 5, 11.</li>
+<li class="bad"><b>4 · Mar 23 · Denied</b>Approval names Bluebonnet. $0 remittance with reason 296 on Mar 26. Chapters 12, 15, 16.</li>
+<li><b>5 · Apr 2 · Appeal</b>LP-APL-27-0388, linked to 27068000451. Chapter 17.</li>
+<li class="good"><b>6 · Apr 16 · Overturned</b>At Lone Peak, reprocessed under a new claim number, 27106000233. Chapters 12, 17.</li>
+<li class="good"><b>7 · Apr 23 · Paid</b>$89.92 from Lone Peak; Jane owes $522.48. Keep: 835 trace EFT2704230031. Chapters 13, 16.</li>
+</ol>
+<p><b>Outside Capitol's view.</b> Jane gets her own explanation of benefits (EOB) from Lone Peak after each decision, and Capitol's bill for $522.48 after the payment. The order in which Jane and Capitol hear can vary.</p>
+<p><b>Where the $89.92 comes from.</b> Jane had not yet met any of her deductible. Chapter 13 works through the arithmetic.</p>
+<div class="tw"><table aria-label="Where the $89.92 comes from">
+<thead><tr><th scope="col">Step</th><th scope="col">Amount</th><th scope="col">Who</th></tr></thead><tbody>
+<tr><td>Capitol bills</td><td>$1,850.00</td><td>Capitol's charge</td></tr>
+<tr><td>Contract allows</td><td>$612.40</td><td>Lone Peak's network rate; the rest is written off</td></tr>
+<tr><td>Deductible</td><td>$500.00</td><td>Jane</td></tr>
+<tr><td>20% coinsurance on the remaining $112.40</td><td>$22.48</td><td>Jane (she owes $522.48 in all)</td></tr>
+<tr><td>Plan pays the other 80%</td><td>$89.92</td><td>Lone Peak</td></tr>
+</tbody></table></div>
+<h2 id="p-3">Rejected vs denied</h2>
+<div class="tw"><table aria-label="Rejected compared with denied">
+<thead><tr><th scope="col">Question</th><th scope="col">Rejected (Mar 5)</th><th scope="col">Denied (Mar 23)</th></tr></thead><tbody>
+<tr><th scope="row">Where</th><td>Before adjudication, by a receiver such as a clearinghouse or the payer</td><td>After the payer reviewed all or part of the claim</td></tr>
+<tr><th scope="row">Evidence</th><td>The 999 reports checks on the file and transaction set. The 277CA reports each claim: received, accepted into adjudication, or returned as unprocessable (the codes are in Chapter 5). Read the whole status and note who sent it</td><td>The payer's decision: claim status (277) and the remittance (835) with its reason codes</td></tr>
+<tr><th scope="row">Payer claim number</th><td>None, in this example. Keep your own submission reference for every attempt</td><td>27068000451, in this example. A tracking number alone does not prove acceptance</td></tr>
+<tr><th scope="row">Next action</th><td>Find which claims failed and whether an accepted copy already exists. Correct and resend only those</td><td>Read the reason, compare the facts, then follow the plan's correction, reconsideration or appeal route</td></tr>
+<tr><th scope="row">Rights</th><td>Usually a submission correction, not an appeal</td><td>Review the notice and the plan's rules. A provider's dispute under its contract is different from a member appeal</td></tr>
+<tr><th scope="row">Clock</th><td>The filing deadline keeps running</td><td>Correction and appeal deadlines apply; check them at once</td></tr>
+<tr><th scope="row">Who hears</th><td>The biller</td><td>The biller (835) and the member (EOB); the order varies</td></tr>
+</tbody></table></div>
+<p>If you remember one thing from this prologue, remember this: <b>ask how far the claim got.</b> On March 5, Lone Peak received the submission and rejected it before adjudication. On March 23, it finished reviewing the new claim and denied payment. Dana starts with the acknowledgment in the first case and with the payer's decision in the second.</p>
+<p><b>Back to the opening question: what evidence would Dana need?</b> Three documents: Bluebonnet's approval letter for LPA270417, Dr. Okafor's order sending Jane for the scan, and Capitol's scheduling note showing why the scan moved to Capitol. Chapter 17 shows how Capitol used them in its appeal.</p>
+<h2 id="p-r">Whose rule was it?</h2>
+<p><b>This book separates three kinds of rule, and labels each one.</b> A <b>standard</b> is what a regulation or an adopted implementation guide requires, such as the layout of the 837 claim that HIPAA requires for electronic claims. A <b>common practice</b> is what many organizations do without a rule requiring it, such as requiring approval for an MRI. A <b>Lone Peak rule</b> belongs to the fictional plan in Jane's case: at Lone Peak, an approval covers only the provider named on it. That last rule is why Jane's claim was denied.</p>
+<figure class="lane">
+<svg aria-label="Three kinds of rule. Standard: required by a regulation or adopted guide, for example the 837 claim layout. Common practice: done by many payers but not required, for example approval for an MRI. Lone Peak rule, fictional: one plan's choice in this story, for example an approval covers only the named provider." role="img" viewbox="0 0 720 150">
+<g fill="#111827" font-family="Segoe UI,system-ui,sans-serif" font-size="14" text-anchor="middle">
+<rect fill="#e8edfb" height="126" rx="9" stroke="#1e3a8a" stroke-width="2" width="220" x="10" y="12"></rect>
+<text font-size="16" font-weight="700" x="120" y="42">Standard</text><text x="120" y="70">Required by a regulation</text><text x="120" y="88">or an adopted guide</text><text fill="#1e3a8a" x="120" y="118">e.g. the 837 claim layout</text>
+<rect fill="#f3f4f6" height="126" rx="9" stroke="#4b5563" stroke-dasharray="6 4" stroke-width="2" width="220" x="250" y="12"></rect>
+<text font-size="16" font-weight="700" x="360" y="42">Common practice</text><text x="360" y="70">Done by many payers,</text><text x="360" y="88">but not required</text><text fill="#374151" x="360" y="118">e.g. approval for an MRI</text>
+<rect fill="#e6f6f4" height="126" rx="9" stroke="#115e59" stroke-width="2" width="220" x="490" y="12"></rect>
+<text font-size="16" font-weight="700" x="600" y="42">Lone Peak rule</text><text x="600" y="70">One fictional plan's</text><text x="600" y="88">choice in this story</text><text fill="#115e59" x="600" y="118">e.g. approval = named provider</text>
+</g></svg>
+<ol class="mstack">
+<li><b>Standard</b>Required by a regulation or an adopted guide. Example: the 837 claim layout.</li>
+<li><b>Common practice</b>Done by many payers, but not required. Example: approval for an MRI.</li>
+<li><b>Lone Peak rule (fictional)</b>One plan's choice in this story. Example: an approval covers only the provider named on it.</li>
+</ol>
+<figcaption><b>Figure P.2</b> Three kinds of rule. When a later chapter states a rule, it says which kind it is.</figcaption></figure>
+<h2 id="p-q">Three questions for any claim problem</h2>
+<ol class="tight">
+<li><b>Did it get in, and what proves it?</b> An acknowledgment for the claim, not just for the file.</li>
+<li><b>What did the payer decide, and why?</b> The decision and its reason codes.</li>
+<li><b>Who acts next, and with which number?</b> The provider's claim number, the payer's claim number, or an appeal number.</li>
+</ol>
+<h2 id="p-4">How this book is built</h2>
+<p>Use this map as a reference; you do not need it to follow Jane's claim.</p>
+<div class="tw"><table aria-label="How this book is built">
+<thead><tr><th scope="col">Part</th><th scope="col">Chapters</th><th scope="col">What it covers</th></tr></thead><tbody>
+<tr><td>I · Foundations</td><td>1 to 3</td><td>Insurance and payment models, who is who, HIPAA (Health Insurance Portability and Accountability Act) and the layers of "standard"</td></tr>
+<tr><td>II · EDI (electronic data interchange) mechanics</td><td>4 to 5</td><td>How an X12 file is built and sent; the acknowledgments that answer it</td></tr>
+<tr><td>III · Before the service</td><td>6 to 8</td><td>Enrollment (834), eligibility (270/271), prior authorization (278)</td></tr>
+<tr><td>IV · The claim</td><td>9 to 11</td><td>What a claim carries and its codes, pharmacy claims, the electronic claim (837)</td></tr>
+<tr><td>V · Inside the payer</td><td>12 to 14</td><td>Adjudication, pricing, coordination of benefits</td></tr>
+<tr><td>VI · Status, payment and follow-up</td><td>15 to 17</td><td>Claim status (276/277), remittance (835), corrections and appeals</td></tr>
+<tr><td>VII · Government reporting</td><td>18 to 19</td><td>Medicare Advantage and Medicaid encounters</td></tr>
+<tr><td>VIII · Modern context</td><td>20 and capstone</td><td>APIs (application programming interfaces) and FHIR (Fast Healthcare Interoperability Resources), then a full trace of a claim problem</td></tr>
+</tbody></table></div>
+<p><b>Two tracks in every chapter.</b> <span class="badge bA">Track A · Operations</span> explains the business in plain words for nurses, billers, claims staff and anyone new. <span class="badge bB">Track B · Transaction Details &amp; Troubleshooting</span> shows the X12 and the data behind it for EDI analysts, testers and IT (information technology) staff. Read either or both.</p>
+<p><b>One family, a few neighbors.</b> Jane Rivera and her son Leo are on an employer plan with Lone Peak; Marcus, whom Jane marries in June, joins the coverage on July 1. Where their plan cannot show something, a labeled companion case does: Omar (surprise billing), Walter (Medicare Advantage), Maya (Medicaid) and others.</p>
+
+</div>

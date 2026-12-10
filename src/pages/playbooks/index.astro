@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+---
+<Base title="Troubleshooting playbooks" description="Payer-side EDI troubleshooting playbooks by symptom: start from what you see, walk down until the first no, and find who acts next." crumbs={[{ name: 'Playbooks', path: '/playbooks/' }]}>
+  <div class="page">
+    <h1>Troubleshooting playbooks</h1>
+    <p class="lede">Each playbook starts from a symptom you can see, walks down the checks until the first "no", and names who acts next.</p>
+    <div class="cards">
+      <a class="card b" href={u('/playbooks/999-accepted-member-not-loaded/')} style="text-decoration:none;color:inherit">
+        <span class="tag b">Enrollment · 834</span>
+        <h3>999 accepted, member not loaded</h3>
+        <p>The file passed the front door, but coverage never posted.</p>
+      </a>
+    </div>
+    <p class="meta">More playbooks are in progress, including "277CA rejected: member not found" and "retro-term over a paid claim".</p>
+  </div>
+</Base>

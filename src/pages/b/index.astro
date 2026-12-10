@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+---
+<Base title="Chapter companions" description="Online companions for each chapter of the book: practice answer keys, interview questions and colour figures. Free, no email needed." crumbs={[{ name: 'Companions', path: '/b/' }]}>
+  <div class="page">
+    <h1>Chapter companions</h1>
+    <p class="lede">Each chapter's QR code lands here: the full practice answer key and interview questions. Free, and no email needed.</p>
+    <ul>
+      <li><a href={u('/b/1/06/')}>Chapter 6 · Member Enrollment &amp; Maintenance (834)</a></li>
+    </ul>
+    <p class="meta">Other chapters are added as the book is finalized. Addresses follow the pattern <code>/b/1/NN/</code> (edition 1, chapter NN) and will not change.</p>
+  </div>
+</Base>
