@@ -1,14 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
+import companions from '../../data/companions.json';
 ---
-<Base title="Chapter companions" description="Online companions for each chapter of the book: practice answer keys and interview questions. Free, no email needed." crumbs={[{ name: 'Companions', path: '/b/' }]}>
+<Base title="Chapter companions" description="Online companions for every chapter of the book: practice answer keys and interview questions. Free, no email needed." crumbs={[{ name: 'Companions', path: '/b/' }]}>
   <div class="page">
     <h1>Chapter companions</h1>
     <p class="lede">Each chapter's QR code lands here: the full practice answer key and interview questions. Free, and no email needed.</p>
-    <ul>
-      <li><a href={u('/b/1/06/')}>Chapter 6 · Member Enrollment &amp; Maintenance (834)</a></li>
-    </ul>
-    <p class="meta">Other chapters are added as the book is finalized. Addresses follow the pattern <code>/b/1/NN/</code> (edition 1, chapter NN) and will not change.</p>
+    <ol class="comp-list">
+      {companions.map((c) => (
+        <li><a href={u(`/b/1/${c.ch}/`)}><span class="num">{Number(c.ch)}</span> {c.title}</a></li>
+      ))}
+    </ol>
+    <p class="meta">Addresses follow the pattern <code>/b/1/NN/</code> (edition 1, chapter NN) and will not change. Answers are rebuilt when the book's chapters are final.</p>
   </div>
 </Base>

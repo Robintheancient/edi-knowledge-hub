@@ -1,0 +1,12 @@
+{
+ "06-summary": "The 834 is how a plan sponsor tells a health plan who is covered, on which plan, and from when. Chapter 6 follows Jane Rivera's enrollment from her election in November to the front desk in January, including the near miss: the file was accepted on December 15, but her coverage didn't post until the plan mapping was fixed.",
+ "06-q10": {
+  "a": "Not for enrollment with CMS. A Medicare Advantage plan submits enrollments to CMS's MARx system and reconciles CMS's replies, such as the Daily Transaction Reply Report, and its monthly membership and payment reports. A dual-eligible special needs plan (D-SNP) may still receive a state 834 for the Medicaid side, which it must reconcile with the CMS data."
+ },
+ "06-p8": {
+  "a": "Both layers must be active on the date of service: loop 2000 (DTP 356/357) says the member is eligible, and loop 2300 (DTP 348/349) says that specific benefit is active. They can differ because a member can stay eligible while one benefit, say dental, has ended. Many payers build the claim-facing span from the 2300 dates, but practice varies, so check the payer's companion guide."
+ },
+ "06-q6": {
+  "a": "DTP 356/357 in loop 2000 are eligibility begin and end for the sponsor's plan. DTP 348/349 in loop 2300 are benefit begin and end for one plan line, and a claim needs both: the member eligible on the date of service and that benefit active. Many payers build the claim-facing span from the 2300 dates, but practice varies by payer. DTP 303 is the maintenance effective date for a change."
+ }
+}
