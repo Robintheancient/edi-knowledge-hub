@@ -13,7 +13,8 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cut off a Pages deploy halfway.
+  cancel-in-progress: false
 
 jobs:
   build:

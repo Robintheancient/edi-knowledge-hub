@@ -7,7 +7,7 @@ Writes src/content/SLUG.html (body only) and src/styles/chapters/SLUG.css (scope
 under .chapter-doc). Strips everything that must never reach the public site:
 editorial notes, [VERIFY]/[CASE FILE] tags, draft-notes sections, scripts,
 the editorial toggle and print running heads.
-Requires beautifulsoup4 (pip install beautifulsoup4).
+Requires beautifulsoup4: pip install -r scripts/requirements.txt
 """
 import re
 import sys

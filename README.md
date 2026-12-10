@@ -21,7 +21,8 @@ npm run build && npm run check:links
 | `src/pages/` | One file per page. `b/1/NN/` = permanent chapter companion addresses used by the book's QR codes |
 | `src/content/*.html` + `src/styles/chapters/*.css` | Imported book chapters (generated, see below) |
 | `scripts/import_chapter.py` | Imports a reviewed chapter HTML and strips editorial notes, `[VERIFY]` tags and draft sections |
-| `scripts/check-dist.mjs` | CI gate: one H1, title, description, canonical, no editorial tags, no third-party scripts |
+| `scripts/check-dist.mjs` | CI gate: one H1, title, description, canonical, no editorial tags, no third-party scripts, every internal link and #anchor resolves |
+| `scripts/requirements.txt` | Python deps for the local chapter import (`pip install -r scripts/requirements.txt`) |
 
 ## Content rules (this repo is public)
 
@@ -30,6 +31,12 @@ npm run build && npm run check:links
 3. **No CPT/CDT descriptors.** Code numbers only, used for illustration.
 4. **Synthetic data only.** Every person, organization, ID and file is fictional.
 5. No open-source licence is granted: all content is © the author, all rights reserved.
+
+## Decisions
+
+- **System fonts on purpose.** No web fonts ship: zero font downloads and the fastest first paint. The plan's named fonts (Space Grotesk, Inter, JetBrains Mono) are dropped.
+- **No analytics in Phase 0.** The Phase 0 gate (four of five test readers find the right answer unaided) is measured in five in-person reader sessions.
+- **Companion answers are plain English** (no X12 element names or code values) until the X12 licensing question is settled.
 
 ## When the custom domain is bought
 

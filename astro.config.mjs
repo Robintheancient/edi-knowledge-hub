@@ -14,4 +14,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
   compressHTML: true,
+  // Flatten CSS nesting so older browsers still style imported chapters.
+  vite: { build: { cssTarget: ['chrome100', 'safari15', 'firefox100', 'edge100'] } },
 });

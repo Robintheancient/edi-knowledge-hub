@@ -18,7 +18,8 @@ const ld = [{
         <a class="btn primary" href={u('/book/prologue/')}>Read the Prologue</a>
         <a class="btn secondary" href={u('/playbooks/999-accepted-member-not-loaded/')}>Try a playbook</a>
       </div>
-      <div class="claim-card" aria-label="Jane's claim in seven steps">
+      <section class="claim-card" aria-labelledby="claim-card-h">
+        <h2 id="claim-card-h" class="sr-only">Jane's claim in seven steps</h2>
         <ol>
           <li><span class="d">Mar 3</span><span>Knee MRI at Capitol Imaging, $1,850 billed</span></li>
           <li><span class="d">Mar 5</span><span><span class="rej">Rejected</span> at the front door: member not found</span></li>
@@ -28,7 +29,8 @@ const ld = [{
           <li><span class="d">Apr 16</span><span><span class="ok">Overturned</span>, reprocessed</span></li>
           <li><span class="d">Apr 23</span><span><span class="ok">Paid</span> $89.92; Jane owes $522.48</span></li>
         </ol>
-      </div>
+        <p class="legend">↩ rejected = sent back before review · ✕ denied = reviewed, not paid</p>
+      </section>
     </div>
   </section>
 
