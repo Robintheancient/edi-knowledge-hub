@@ -1,0 +1,1867 @@
+[
+ {
+  "ch": "01",
+  "title": "U.S. Health Insurance and Payment Models",
+  "summary": null,
+  "sources": {
+   "chapter": "ch01-insurance-payment-models-v0.5.html",
+   "extras": "ch01-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane's plan is \"fully insured.\" Who pays Capitol when the claim is approved?",
+    "a": "Lone Peak, the insurer, bears the cost of covered claims under Cedar Ridge's fully insured arrangement, and Jane owes her share. Approval alone does not set the final amount; the contract and her benefits do."
+   },
+   {
+    "track": "A",
+    "q": "A 70-year-old shows a Medicare card at check-in for a routine office visit but is enrolled in a Medicare Advantage plan. Where should the claim go?",
+    "a": "First verify Medicare Advantage enrollment on the service date. For a routine office visit the plan covers, bill the Medicare Advantage plan through its submission route, not Original Medicare."
+   },
+   {
+    "track": "A",
+    "q": "Is a QMB a kind of plan?",
+    "a": "No. QMB (Qualified Medicare Beneficiary) is a Medicare Savings Program status with cost-sharing protections. A D-SNP is a plan."
+   },
+   {
+    "track": "A",
+    "q": "Why does the plan need an encounter record even if a capitated visit earns no extra payment?",
+    "a": "Capitation pays monthly, whatever visits happen, but the plan still needs each encounter for reporting and oversight, and the practice's contract usually requires it (Chapter 19)."
+   },
+   {
+    "track": "B",
+    "q": "Lone Peak's guide says SBR09 should be CI, but the PPO GOLD plan is a PPO. Should Capitol send 12?",
+    "a": "Not just because the plan is a PPO. In this example Lone Peak's companion guide asks for CI and the implementation guide permits it, so CI is correct; sending 12 because of the marketing name would ignore that mapping."
+   },
+   {
+    "track": "B",
+    "q": "Which 271 element tells you the insurance type, and what value did Jane's show?",
+    "a": "EB04 carries the insurance type: PR in Jane's family's response. EB05 carries the text PPO GOLD. Check whose benefit loop you are reading: the January check was for Leo."
+   },
+   {
+    "track": "B",
+    "q": "A claim for a possible work injury reaches Lone Peak with SBR09 CI. What would you check first?",
+    "a": "First check whether workers' compensation applies: was it a work injury, did the employer have coverage on that date, and who is the carrier? CI alone cannot predict the outcome; the claim could pend, reject, deny, or pay and be adjusted later."
+   },
+   {
+    "track": "B",
+    "q": "Where does Jane's coverage level (employee and children) appear in the 834?",
+    "a": "HD05 carries the coverage level, ECH (employee and children). It does not list which children are covered; each member has their own loop."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the difference between fully insured and self-funded plans?",
+    "a": "Fully insured: an insurer carries the risk and state insurance law applies. Self-funded: the employer pays claims from its own funds, usually through an administrator, and ERISA generally preempts state insurance mandates."
+   },
+   {
+    "q": "What are Medicare Parts A, B, C and D?",
+    "a": "A covers hospital care, B covers doctor and outpatient care, C is Medicare Advantage (private plans covering A and B), and D covers outpatient drugs."
+   },
+   {
+    "q": "What is a dual eligible?",
+    "a": "A person with both Medicare and Medicaid. Medicare pays first; Medicaid may cover premiums, cost sharing and extra services."
+   },
+   {
+    "q": "What is the difference between QMB and D-SNP?",
+    "a": "QMB is a Medicaid program that protects a person from Medicare cost sharing; a D-SNP is a Medicare Advantage plan designed for dual eligibles."
+   },
+   {
+    "q": "HMO vs PPO?",
+    "a": "An HMO usually requires in-network care and referrals; a PPO covers out-of-network care at a higher cost and usually does not require referrals."
+   },
+   {
+    "q": "What is capitation?",
+    "a": "A fixed payment per member per month to a provider or plan, regardless of how many services are used."
+   },
+   {
+    "q": "What is a DRG?",
+    "a": "A diagnosis-related group: a case-rate method that pays one amount for a hospital stay based on diagnoses and procedures."
+   },
+   {
+    "q": "Where does the plan type appear in a claim?",
+    "a": "In the 837 SBR09 claim filing indicator, echoed in the 835 CLP06; in eligibility it is the 271 EB04 insurance type."
+   },
+   {
+    "q": "Is workers' compensation covered by HIPAA transaction rules?",
+    "a": "Workers' compensation carriers are generally not HIPAA covered entities, though many states have their own electronic billing rules."
+   },
+   {
+    "q": "Why does payment model matter for data quality?",
+    "a": "Under capitation providers have little incentive to send claims, so plans must enforce encounter submission to keep complete records."
+   }
+  ]
+ },
+ {
+  "ch": "02",
+  "title": "Stakeholders, Provider Data and Payer Architecture",
+  "summary": null,
+  "sources": {
+   "chapter": "ch02-stakeholders-provider-data-v0.4.html",
+   "extras": "ch02-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Capitol and Bluebonnet both had correct records. Why was Jane's claim denied?",
+    "a": "Both providers' records were correct, but the approval still named Bluebonnet. Capitol matched the provider file and failed Lone Peak's (fictional) rule that an approval covers only the provider named on it, so the claim was held for review and then denied."
+   },
+   {
+    "track": "A",
+    "q": "A doctor joins a new practice. Which parts of the payer's record must change?",
+    "a": "Verify the effective date of the new affiliation, then check group and tax relationships, sites, credentialing, contract participation, directory and billing setup. The practitioner's individual NPI does not change with the job."
+   },
+   {
+    "track": "A",
+    "q": "A member says the directory listed a doctor who turned out to be out of network. Whose data was wrong, and why does it matter?",
+    "a": "Investigate before assigning fault. Save the member's evidence of the listing and reliance, verify the plan, date and location, review the member's cost sharing (in-network cost sharing can apply under 42 U.S.C. 300gg-115), and correct the listing."
+   },
+   {
+    "track": "A",
+    "q": "What is the difference between credentialing and contracting?",
+    "a": "Credentialing checks qualifications. Contracting sets participation terms and rates. Each has its own effective date."
+   },
+   {
+    "track": "B",
+    "q": "Is 1234567835 a valid NPI? (Hint: compare with 1234567836.)",
+    "a": "No. 1234567835 fails the check-digit test: for those first nine digits the check digit is 6. Get the verified NPI from the record; never compute a replacement digit."
+   },
+   {
+    "track": "B",
+    "q": "Where in the 837P does the billing organization go, and where does the person who performed the service go?",
+    "a": "2010AA NM1*85 identifies Capitol as the billing organization. 2310B NM1*82 identifies Dr. Nair at claim level. A line with a different rendering provider uses 2420A."
+   },
+   {
+    "track": "B",
+    "q": "A claim has NM1*85 with entity type 1 and an individual's NPI, but the payer contracts with the group for this service. What would you check?",
+    "a": "Investigate a possible billing-role mismatch. A person can be a valid billing provider, so check the actual agreement: if this service must be billed by the group, the group's NPI belongs in 2010AA. Payer responses vary."
+   },
+   {
+    "track": "B",
+    "q": "When is loop 2010AB sent?",
+    "a": "2010AB carries a pay-to address, only when payment goes to an address different from the billing provider's address in 2010AA. It does not name another provider (X12 RFI 1522)."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is an NPI, and what are its types?",
+    "a": "The National Provider Identifier: a 10-digit number for covered providers. Type 1 is an individual; type 2 is an organization."
+   },
+   {
+    "q": "How do you validate an NPI?",
+    "a": "Check it has 10 digits and that the last digit matches the Luhn check digit computed with the 80840 prefix; then check it exists in NPPES or the payer's records."
+   },
+   {
+    "q": "Billing vs rendering provider?",
+    "a": "Billing (2010AA) is who gets paid; rendering (2310B or 2420A) is who performed the service."
+   },
+   {
+    "q": "What is a taxonomy code?",
+    "a": "A NUCC code for a provider's type and specialty, sent in the PRV segment when needed."
+   },
+   {
+    "q": "What does a clearinghouse do?",
+    "a": "Receives provider transactions, checks and sometimes converts them, routes them to payers, and returns acknowledgments and payer responses."
+   },
+   {
+    "q": "Credentialing vs contracting?",
+    "a": "Credentialing verifies qualifications; contracting sets payment terms and network participation."
+   },
+   {
+    "q": "What are the main systems in a payer?",
+    "a": "Front door and translator, member, provider, product and benefits, approvals, claims engine, pricing, payment, reporting and encounters, portals and APIs (application programming interfaces)."
+   },
+   {
+    "q": "What causes provider match failures?",
+    "a": "NPI not loaded, tax ID or location mismatches, wrong roles, lapsed contracts, and approvals tied to a different provider."
+   },
+   {
+    "q": "Why do provider directories matter for compliance?",
+    "a": "The No Surprises Act requires many plans to keep directories accurate and verify them regularly, with protections for members who rely on wrong listings."
+   },
+   {
+    "q": "How would you test provider matching?",
+    "a": "Valid and invalid NPIs, tax ID mismatches, multi-location organizations, effective dates, affiliations, pay-to addresses and approval-provider mismatches."
+   }
+  ]
+ },
+ {
+  "ch": "03",
+  "title": "HIPAA and the Layers of \"Standard\"",
+  "summary": null,
+  "sources": {
+   "chapter": "ch03-hipaa-layers-of-standard-v0.5.html",
+   "extras": "ch03-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Capitol's test claim passed Prairie Gate's checker and failed at Lone Peak. Name the layer and who owns the fix.",
+    "a": "Two problems, two layers. The card suffix is layer 4: Lone Peak's companion guide asks for the issued 9-digit ID, so Capitol, or Prairie Gate's mapping, fixes it. The lost line 2 approval is layer 6: the file used a valid field and Lone Peak's software ignored it, so Lone Peak's IT owns that fix."
+   },
+   {
+    "track": "A",
+    "q": "A colleague sends a full 837 batch of 2,000 claims to a vendor's general support mailbox, which is not an approved channel, to ask about one claim. What two things are wrong?",
+    "a": "The full batch went to a mailbox that is not an approved channel, and 2,000 claims were sent to ask about one. Check the recipient, the purpose they may use it for and whether a BAA covers them; send only the segments needed, ideally rebuilt with fake values. Whether it is a reportable breach depends on facts the question does not give, so report it to the privacy officer."
+   },
+   {
+    "track": "A",
+    "q": "Is the employer, Cedar Ridge Logistics, a HIPAA covered entity because it sponsors the plan?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "Why did ICD-10 have to wait for 5010?",
+    "a": "5010 added qualifiers (ABK, ABF) that tell a receiver a diagnosis is ICD-10, along with longer fields and more diagnosis slots. 4010 had no way to label an ICD-10 code, so the new version had to come first; the ICD-10 compliance date was set separately."
+   },
+   {
+    "track": "B",
+    "q": "A payer's companion guide says \"send the approval number only in the line-level REF*G1.\" Is that allowed?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "A payer rejects claims that use a valid code the guide allows, because \"our system does not support it.\" Which layer is this, and what can the sender do?",
+    "a": "Layer 6, an internal limit presented as a rule. Under 45 CFR 162.925(a)(3) a plan may not reject a standard transaction just because it contains data the plan does not need. Confirm the code, date and context, keep a synthetic reproducible example, ask the payer's EDI team for its position in writing, and escalate through compliance; a complaint to CMS is the formal route."
+   },
+   {
+    "track": "B",
+    "q": "GS08 says 005010X222A1 but ST03 says 005010X223A2. What happens?",
+    "a": "GS08 and ST03 name different claim guides (X222A1 professional, X223A2 institutional). Reconcile them with the actual transaction and read the implementation response the receiver sends; don't assume a particular error code."
+   },
+   {
+    "track": "B",
+    "q": "The 835 returns a patient control number shorter than the one sent. Where do you look first?",
+    "a": "Compare the CLM01 sent with the value stored at each step and the CLP01 returned on the 835. Find the first place it was cut before deciding who owns the fix; if the payer's storage cut it, it is a layer 6 internal limit."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What does HIPAA administrative simplification require?",
+    "a": "National standards for electronic transactions, code sets and identifiers, adopted operating rules, plus the privacy, security and breach notification rules."
+   },
+   {
+    "q": "Who are covered entities?",
+    "a": "Health plans, health care clearinghouses, and providers who send standard transactions electronically. Vendors handling PHI for them are business associates."
+   },
+   {
+    "q": "What is a companion guide, and can it override the implementation guide?",
+    "a": "A payer's instructions for using the guide with its systems. It can clarify and narrow choices, but it cannot contradict the adopted guide or add elements."
+   },
+   {
+    "q": "What are operating rules?",
+    "a": "Business rules on top of the formats, such as response times and data content, written by CAQH CORE and adopted by HHS."
+   },
+   {
+    "q": "What is the version ID for the professional claim?",
+    "a": "005010X222A1, in GS08 and ST03."
+   },
+   {
+    "q": "What changed from 4010 to 5010?",
+    "a": "Room for ICD-10, more diagnoses, ABK/ABF qualifiers, NPI only, billing provider street address with ZIP+4, clearer situational rules, and the 999 and 277CA in common use."
+   },
+   {
+    "q": "What is the status of the next X12 version?",
+    "a": "In 2023 NCVHS recommended against adopting 8020. In December 2025 X12 recommended 8060. CMS held a listening session in July 2026. No proposed rule yet, as of December 2026."
+   },
+   {
+    "q": "How do you handle PHI in testing?",
+    "a": "Use synthetic data, keep production data out of test systems unless approved and controlled, share files only through secure channels, and share the minimum necessary."
+   },
+   {
+    "q": "A file passes your validator but fails at the payer. How do you troubleshoot?",
+    "a": "Check the 999, then the guide rule, then the payer companion guide, then partner setup, then whether the payer stored the value as sent."
+   },
+   {
+    "q": "Are the 999 and 277CA HIPAA standards?",
+    "a": "No; they are not adopted standards, but the guides and operating rules expect them and most payers send them."
+   }
+  ]
+ },
+ {
+  "ch": "04",
+  "title": "Anatomy of an X12 File & Connectivity",
+  "summary": null,
+  "sources": {
+   "chapter": "ch04-x12-anatomy-connectivity-v0.5.html",
+   "extras": "ch04-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Why does Capitol's file name Prairie Gate, not Capitol, as the sender in the ISA?",
+    "a": "Prairie Gate builds the interchange it sends to Lone Peak. Capitol appears inside the file as the submitter (NM1*41, ID CIC4471) and the billing provider."
+   },
+   {
+    "track": "A",
+    "q": "A new clinic's first production claims are all ignored by the payer. What is the first setting to check?",
+    "a": "Check the endpoint, the account, the production activation in the partner profile and ISA15 together. Confirm with the payer what was received before sending anything again."
+   },
+   {
+    "track": "A",
+    "q": "Why do most providers use a clearinghouse instead of connecting to each payer?",
+    "a": "One connection reaches many payers, and the clearinghouse converts, checks and returns answers. The trade-off is fees and one more party handling the data."
+   },
+   {
+    "track": "A",
+    "q": "Does the HIPAA Security Rule apply to EDI files? What protects them in transit?",
+    "a": "Yes, for live files with electronic PHI. X12 has no encryption of its own: protection comes from approved transport, access controls and logging at each end, under business associate agreements. Under the current Security Rule, encryption is an addressable specification that must be assessed and documented; most organizations require it."
+   },
+   {
+    "track": "B",
+    "q": "Where in the file do you find the component separator, and what is it in Jane's file?",
+    "a": "ISA16, at position 105 of the 106-character ISA. In Jane's file it is a colon (:)."
+   },
+   {
+    "track": "B",
+    "q": "A file's SE01 says 24 but the set has 25 segments from ST to SE. What happens?",
+    "a": "SE01 understates the count by one. A 999 rejection for the set is the likely result. Recount from ST through SE inclusive, fix the trailer logic and read the actual response."
+   },
+   {
+    "track": "B",
+    "q": "The ISA is 104 characters long because ISA06 was not padded. What happens?",
+    "a": "Fixed-position parsing fails, so the interchange is likely rejected. A TA1 reports it only if one was requested in ISA14 or agreed; a receiver that cannot parse the envelope may send nothing. Restore the 15-character sender field and recheck all 106 positions."
+   },
+   {
+    "track": "B",
+    "q": "In NM1* IL* 1* RIVERA* JANE**** MI* 900000123, why are there four * between JANE and MI?",
+    "a": "Elements are identified by position. In JANE****MI the four separators surround three empty fields (NM105 to NM107), which keeps MI in NM108 and the ID in NM109. Leave the delimiters in place; only trailing empty elements are dropped."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What are the three X12 envelopes?",
+    "a": "Interchange (ISA/IEA), functional group (GS/GE) and transaction set (ST/SE). Each header has a control number that the matching trailer repeats, and the trailers count what they contain."
+   },
+   {
+    "q": "Why is the ISA fixed length?",
+    "a": "So a receiver can find the separators by position: character 4 is the element separator, ISA11 the repetition separator, ISA16 the component separator, and the next character the segment terminator."
+   },
+   {
+    "q": "What is the difference between ISA12 and GS08?",
+    "a": "ISA12 (00501) is the interchange envelope version; GS08 (for example 005010X222A1) names the version and implementation guide of the group's transactions."
+   },
+   {
+    "q": "What does SE01 count?",
+    "a": "The number of segments in the transaction set, including ST and SE."
+   },
+   {
+    "q": "What is a composite element?",
+    "a": "An element made of components split by the component separator, such as CLM05 (place of service: qualifier: frequency) or SV101 (qualifier: procedure code)."
+   },
+   {
+    "q": "How do HL segments work?",
+    "a": "Each HL has its own ID, its parent's ID, a level code and a child flag, which together build the hierarchy of providers, subscribers and patients."
+   },
+   {
+    "q": "What does ISA15 do?",
+    "a": "It marks the interchange as test (T) or production (P)."
+   },
+   {
+    "q": "What does a clearinghouse do?",
+    "a": "Receives files from providers, checks and converts them, routes them to payers under its own envelopes, and returns acknowledgments and remittances. Under HIPAA it is a covered entity and usually a business associate."
+   },
+   {
+    "q": "What connectivity methods are common?",
+    "a": "SFTP and AS2 for batch, web services under CAQH CORE connectivity rules for real time and batch, portals for small senders, and APIs for newer FHIR exchanges."
+   },
+   {
+    "q": "How would you test a new trading partner?",
+    "a": "Connectivity first, then envelopes (IDs, separators, control numbers, counts, test flag), then content against the guide and companion guide, then acknowledgments and volumes before production."
+   }
+  ]
+ },
+ {
+  "ch": "05",
+  "title": "Front-End Gatekeepers: TA1, 999 and 277CA",
+  "summary": null,
+  "sources": {
+   "chapter": "ch05-front-end-gatekeepers-v0.5.html",
+   "extras": "ch05-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Dana's 999 said \"accepted.\" Why was Jane's claim still not in Lone Peak's system?",
+    "a": "The 999 accepted the transaction set at its implementation checks. The claim-level member match came later and failed: 90000123 fit the field, and Prairie Gate had no Lone Peak 9-digit edit turned on, so only the 277CA showed the rejection."
+   },
+   {
+    "track": "A",
+    "q": "A biller says, \"We never got a 277CA for yesterday's file.\" Is that good news?",
+    "a": "Unknown, not good news. Confirm which responses were due, when and by which route, look for earlier responses, and trace with the clearinghouse or payer before sending anything again."
+   },
+   {
+    "track": "A",
+    "q": "Is a 277CA rejection a denial? Can Capitol appeal it?",
+    "a": "No. This is an intake rejection, not a benefit denial: the claim never entered adjudication. Correct the ID and follow Lone Peak's resubmission process. If Capitol thinks the rejection was wrong, the payer may have a separate dispute route; that depends on the program and contract."
+   },
+   {
+    "track": "A",
+    "q": "Why is a 277CA acceptance worth keeping after the claim is paid?",
+    "a": "Keep the dated acceptance with the linked submission history. It is evidence for reconciliation, audits and any later question about filing dates; what counts as proof depends on the program and contract."
+   },
+   {
+    "track": "B",
+    "q": "A 999 has AK9*P*3*3*2. What happened?",
+    "a": "P = partially accepted: 3 sets included, 3 received, 2 accepted. Find the AK2 loop with IK5*R and read its IK3/IK4 errors. Keep the accepted sets and repair only the failed one, following the partner's instructions."
+   },
+   {
+    "track": "B",
+    "q": "Which 277CA element tells you which of your claims a rejection is for?",
+    "a": "TRN02 in loop 2200D, which echoes the claim's CLM01 (patient control number)."
+   },
+   {
+    "track": "B",
+    "q": "A TA1 comes back with TA104 R. What did the payer read from the file?",
+    "a": "Only the envelope: the interchange was rejected, so no group or transaction inside was processed. Confirm the rejection, fix the envelope and send the interchange again."
+   },
+   {
+    "track": "B",
+    "q": "Capitol's file had GS06 = 9120, but the 999 shows AK102 = 9121. What should Dana do?",
+    "a": "Treat it as an acknowledgment for a different file. Find the 999 for 9120; if none arrives, ask the payer. Duplicate or reused control numbers cause this."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the difference between a TA1 and a 999?",
+    "a": "The TA1 answers for the interchange envelope (ISA/IEA): IDs, dates, control numbers. The 999 answers for each functional group and transaction set: syntax and implementation-guide rules."
+   },
+   {
+    "q": "What is a 277CA, and how does it differ from the 999?",
+    "a": "The 277CA, X214, is the health care claim acknowledgment. It reports, claim by claim, whether the payer accepted each claim into its system, with a payer claim number when accepted. The 999 only says whether the file was built correctly."
+   },
+   {
+    "q": "Can a 999 be accepted while a claim is rejected?",
+    "a": "Yes. The 999 can accept the file while the 277CA rejects a claim for business reasons such as an unknown member."
+   },
+   {
+    "q": "What are the WEDI SNIP validation types?",
+    "a": "Seven types: integrity, requirement, balancing, situation, external code sets, product type or line of business, and trading-partner-specific. They describe kinds of checks, not a required sequence."
+   },
+   {
+    "q": "How does an acknowledgment show what it answers?",
+    "a": "By echoing control numbers: TA101 = ISA13, AK102 = GS06, AK202 = ST02, and in the 277CA, TRN02 echoes BHT03 at the batch level and CLM01 at the claim level."
+   },
+   {
+    "q": "What do IK3 and IK4 report?",
+    "a": "Errors in a 999: IK3 names the segment, its position and loop; IK4 names the element position and error code."
+   },
+   {
+    "q": "What does AK9 tell you?",
+    "a": "The functional group result (accepted, accepted with errors, partially accepted, rejected) and counts of sets included, received and accepted."
+   },
+   {
+    "q": "Is a rejection the same as a denial?",
+    "a": "No. A rejection happens before adjudication and the claim gets no number; a denial is a decision on an accepted claim and can be appealed."
+   },
+   {
+    "q": "Why keep 277CA acceptances?",
+    "a": "They prove the date a claim was accepted, which matters for timely filing and disputes."
+   },
+   {
+    "q": "How would you test front-end acknowledgments?",
+    "a": "One file per failure type: envelope, missing segment, invalid code, out-of-balance claim, unknown member, mixed good and bad claims, duplicate control numbers, and timing."
+   }
+  ]
+ },
+ {
+  "ch": "06",
+  "title": "Member Enrollment & Maintenance (834)",
+  "summary": "The 834 is how a plan sponsor tells a health plan who is covered, on which plan, and from when. Chapter 6 follows Jane Rivera's enrollment from her election in November to the front desk in January, including the near miss: the file was accepted on December 15, but her coverage didn't post until the plan mapping was fixed.",
+  "sources": {
+   "chapter": "ch06-enrollment-834-v2.6.html",
+   "extras": "ch06-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Marcus's record posted on June 22. Is his June 25 urgent-care visit covered under Jane's plan?",
+    "a": "No. Coverage is effective July 1. Eligibility tests the service date (June 25) against the effective date, not the posting date (June 22)."
+   },
+   {
+    "track": "A",
+    "q": "Lone Peak sent Cedar Ridge a 999 \"accepted\" on December 15, yet Jane was not in the member file on December 16. Name the record that shows where processing stopped, and the team that acts next.",
+    "a": "The enrollment exception report. Enrollment operations confirms the election with Cedar Ridge, configuration maps PPO GOLD to the subgroup, and the held record is reprocessed (triage question 3). Proof that it is fixed: the member file shows coverage from January 1, and a 271 for Leo's visit date returns active."
+   },
+   {
+    "track": "A",
+    "q": "On May 8, a Cedar Ridge file reports March 31 as an employee's last covered day. A claim for an April 12 visit was already paid. Which two teams act, and what must be confirmed first?",
+    "a": "Enrollment and claims. First confirm that the March 31 end date is authorized and allowed (a retroactive cancellation can be a prohibited rescission) and check for COBRA. Then claims reviews the April 12 payment by its service date; a March service paid in April would still be covered."
+   },
+   {
+    "track": "A",
+    "q": "A D-SNP member's state file shows Medicaid ended in March, but CMS still shows the member enrolled. Is the member disenrolled on April 1?",
+    "a": "Not necessarily. If the plan determines the member can reasonably be expected to regain Medicaid within six months, it applies its deemed continued eligibility period (30 days to six months) and reconciles the two pipes; the member is disenrolled only if Medicaid is not regained in that period."
+   },
+   {
+    "track": "B",
+    "q": "Leo does not appear in the June 22 change file. What does his absence mean?",
+    "a": "No change. In a change file, absence means nothing happened to that member (subject to the companion guide's tier-change rules)."
+   },
+   {
+    "track": "B",
+    "q": "Which two elements tell you Marcus is a newly added spouse?",
+    "a": "INS02 = 01 (spouse) and INS03 = 021 (addition), with INS04 = 32 (marriage) as the reason."
+   },
+   {
+    "track": "B",
+    "q": "A monthly full file arrives with 50 fewer active members than last month. What should happen before anyone is termed?",
+    "a": "First ask what the file is for. A verify file (BGN08 4) only produces discrepancies to investigate. For a replace file (RX), confirm with the sponsor the scope, the as-of date and that it is complete, and what the agreement says about omissions, before any implied term. A count drop is the alarm, not the answer: it cannot tell you whom to restore. If people were already termed in error, reconcile changes made since the old roster before reinstating anyone."
+   },
+   {
+    "track": "B",
+    "q": "A claim tests coverage dates. Which loops' dates must both be active, and why can they differ?",
+    "a": "Both layers must be active on the date of service: loop 2000 (DTP 356/357) says the member is eligible, and loop 2300 (DTP 348/349) says that specific benefit is active. They can differ because a member can stay eligible while one benefit, say dental, has ended. Many payers build the claim-facing span from the 2300 dates, but practice varies, so check the payer's companion guide."
+   },
+   {
+    "track": "A",
+    "q": "Cedar Ridge's June 820 pays the correct group total and names no members. One member on the June 834 is \"missing\" from it. What is the next step, and should anything be terminated?",
+    "a": "Reconcile the 820 to Cedar Ridge's June bill and its supporting roster for that group and period. A summary 820 names nobody, so the 'missing' member proves nothing, and no termination follows from it."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the 834?",
+    "a": "The ASC X12 834 is the Benefit Enrollment and Maintenance transaction set. Under HIPAA the version is 005010X220A1. A plan sponsor uses it to send a payer new enrollments, changes and terminations for subscribers and dependents. It is not the eligibility inquiry; that is the 270/271."
+   },
+   {
+    "q": "Who sends an 834, and who receives it?",
+    "a": "The sponsor sends it: an employer or its benefits vendor, a union, a state Medicaid agency, or a Marketplace. The payer or TPA receives it. An employer acting as plan sponsor is not a HIPAA covered entity, so it is not required to use X12, but many do."
+   },
+   {
+    "q": "How do you tell a subscriber from a dependent, and how are they linked?",
+    "a": "INS01 is Y for the subscriber and N for a dependent; INS02 gives the relationship (18 self, 01 spouse, 19 child). Every dependent repeats the subscriber's ID in REF*0F, which is how the payer builds the family."
+   },
+   {
+    "q": "What are maintenance type codes?",
+    "a": "INS03 at the member level and HD01 at the coverage level say what to do: 021 add, 001 change, 024 cancel or terminate, 025 reinstate, 030 audit or compare. INS04 gives the reason, such as 32 for marriage. Because HD01 is separate, a member can stay active while one line, such as dental, ends."
+   },
+   {
+    "q": "What is the difference between a full file and a change file?",
+    "a": "A change file carries only members who changed, so absence means \"no change.\" A full file carries every active member as of a date. With BGN08 = 4 the payer only compares and reports; with RX, and only if the agreement says so, anyone missing can be termed, so a partial replace file can wipe out a group. I would check BGN08 and compare the member count with the last full file before applying terms."
+   },
+   {
+    "q": "Which dates in the 834 matter, and which one do claims use?",
+    "a": "DTP 356/357 in loop 2000 are eligibility begin and end for the sponsor's plan. DTP 348/349 in loop 2300 are benefit begin and end for one plan line, and a claim needs both: the member eligible on the date of service and that benefit active. Many payers build the claim-facing span from the 2300 dates, but practice varies by payer. DTP 303 is the maintenance effective date for a change."
+   },
+   {
+    "q": "The 999 was accepted, but the member is not in the system. How do you troubleshoot?",
+    "a": "A 999 only tells you the receiver accepted the transaction set at the implementation-check stage. I would check the payer's enrollment exception or load report next, then group, subgroup and plan mapping for the effective year, then whether a later file overrode it. In Jane's case the plan was not mapped to her subgroup; configuration fixed it and the record was reprocessed."
+   },
+   {
+    "q": "How does a qualifying life event show up in an 834?",
+    "a": "The subscriber's record comes as a change (INS03 001) with a reason code such as 32 for marriage and a maintenance effective date in DTP 303. A new dependent comes as an add (021), and HD05 changes if the tier changes. The effective date follows plan rules, not the date the file was sent."
+   },
+   {
+    "q": "How do the 834 and the 820 relate?",
+    "a": "The 834 says who is covered; the 820, Payroll Deducted and Other Group Premium Payment for Insurance Products, says who was paid for. For group premium the guide is 005010X218; Marketplace payments use 005010X306. Billing teams reconcile the two monthly: covered but unpaid goes to billing follow-up, which may end in a nonpayment term under the contract's rules, and paid but not covered is often a missed add. A mismatch alone never terminates anyone."
+   },
+   {
+    "q": "Does Medicare Advantage use the 834?",
+    "a": "Not for enrollment with CMS. A Medicare Advantage plan submits enrollments to CMS's MARx system and reconciles CMS's replies, such as the Daily Transaction Reply Report, and its monthly membership and payment reports. A dual-eligible special needs plan (D-SNP) may still receive a state 834 for the Medicaid side, which it must reconcile with the CMS data."
+   }
+  ]
+ },
+ {
+  "ch": "07",
+  "title": "Eligibility & Benefits (270/271)",
+  "summary": null,
+  "sources": {
+   "chapter": "ch07-eligibility-270-271-v0.7.html",
+   "extras": "ch07-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "On January 12, Rosa's screen said Leo's deductible had $500 remaining. On January 20, after his visit claim processed as an in-network office visit (only the $30 copay applied), what would it say, and why?",
+    "a": "Still $500. PPO GOLD's office copay does not apply to the deductible, so Leo's claim moved the out-of-pocket total ($30) but not the deductible."
+   },
+   {
+    "track": "A",
+    "q": "Jane calls Capitol Imaging on April 10 to ask what a second MRI would cost. The check shows $500 deductible remaining. Is that number wrong?",
+    "a": "Not wrong as of that moment. Her MRI claim had been denied on March 23, so nothing applied to the deductible yet. After the appeal reprocessed it on April 16, the remaining amount dropped to $0. Quote large estimates with that caveat."
+   },
+   {
+    "track": "A",
+    "q": "A Medicare patient's check comes back naming a Medicare Advantage plan. Where does the office send the claim?",
+    "a": "To the Medicare Advantage plan named in the answer, after checking eligibility with that plan. Traditional Medicare does not pay claims for its members."
+   },
+   {
+    "track": "A",
+    "q": "The check said \"active\" on March 1. On April 5 the patient's employer backdates the termination to February 28. Is the March 1 visit covered?",
+    "a": "Not under the new record. The claim is judged against the payer's records when it is processed; if the termination is allowed, the visit falls after coverage ended. Whether a retroactive termination is permitted is its own question (Chapter 6)."
+   },
+   {
+    "track": "B",
+    "q": "A 271 has AAA*Y**73*C and AAA*Y**71*C in 2100C. What happened, and what is the most likely fix when the patient is a child?",
+    "a": "The ID was found, but the subscriber's name (73) and birth date (71) did not match the record. With a child patient, the most likely cause is that the child was sent as the subscriber with a parent's family ID. Resend with the parent in 2100C and the child in 2100D, unless the child has a unique ID."
+   },
+   {
+    "track": "B",
+    "q": "Which two elements of an EB segment tell you an amount is \"remaining\" and for which category of care?",
+    "a": "EB06 (time period) = 29 means remaining; EB03 (service type) says which category, for example 30 for the plan in general."
+   },
+   {
+    "track": "B",
+    "q": "Leo's 271 carries EB*A*IND*62*PR****.2***Y*Y. What does it tell Jane's orthopedic office in February?",
+    "a": "For MRI and CT scans (service type 62), coinsurance is 20% in network, and EB11 = Y means authorization is required. Bluebonnet Orthopedics knows to request approval before Jane's MRI (Chapter 8)."
+   },
+   {
+    "track": "B",
+    "q": "A payer answers 85% of real-time inquiries within 20 seconds this month. Does it meet the operating rule?",
+    "a": "No. CORE 156 requires 90% of required responses within the maximum response time in a calendar month."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What are the 270 and 271?",
+    "a": "The ASC X12 270 and 271 are the Health Care Eligibility Benefit Inquiry and Response, HIPAA version 005010X279A1. A provider sends a 270 to ask whether a patient is covered and what benefits apply; the payer answers with a 271. They are different from the 834, which loads enrollment into the payer."
+   },
+   {
+    "q": "Describe the 270 hierarchy.",
+    "a": "Four HL levels: 2000A information source (the payer, HL03 20), 2000B information receiver (the provider, 21), 2000C subscriber (22), and 2000D dependent (23). The question is an EQ segment in 2110C or 2110D; the 271 answers in the same place with EB segments."
+   },
+   {
+    "q": "When is a patient sent as a dependent?",
+    "a": "Only when the patient does not have a unique member ID. If the plan gives each family member a unique ID, the patient goes in the subscriber loop. For example, a child who shares a parent's family ID goes in 2000D under the parent."
+   },
+   {
+    "q": "What does an EB segment carry?",
+    "a": "One fact per segment: EB01 the type (active, copay, deductible, coinsurance, out-of-pocket), EB02 coverage level, EB03 service type, EB06 time period such as calendar year or remaining, EB07 an amount or EB08 a percent, EB11 whether authorization is required, and EB12 in or out of network."
+   },
+   {
+    "q": "What is the AAA segment?",
+    "a": "Request validation. It tells you why a level could not be answered, for example a name or birth date that does not match the record (73, 71) or a member ID that is not found (72), and whether to correct and resubmit. Its loop tells you which search failed: 2100C is the subscriber, 2100D the dependent."
+   },
+   {
+    "q": "Which operating rules apply to eligibility?",
+    "a": "The CAQH CORE Phase I and II eligibility rules, adopted under HIPAA at 45 CFR 162.1203 from January 1, 2013. They set real-time response within 20 seconds for 90% of responses in a month, batch response times, system availability, data content such as patient financial responsibility, name normalization and AAA error reporting."
+   },
+   {
+    "q": "Is a 271 a guarantee of payment?",
+    "a": "No. It reflects the payer's records when it was built. A backdated termination, other insurance found later, or a missing authorization can still deny the claim. CMS's own HETS companion guide says the same for Medicare."
+   },
+   {
+    "q": "Why might deductible remaining be wrong?",
+    "a": "Accumulators update only when claims process. Care that happened but has not been billed or processed does not show yet. I would check claim history against the EB \"remaining\" amounts and, if a vendor manages part of the benefit, the accumulator feed between systems."
+   },
+   {
+    "q": "How do Medicare eligibility checks differ?",
+    "a": "Traditional Medicare is checked through CMS's HETS, using the MBI plus name and birth date. The answer covers Part A and B status and cost sharing, and points to a Medicare Advantage plan, Part D plan or other primary payer when one exists."
+   },
+   {
+    "q": "How would you test an eligibility system?",
+    "a": "Cover subscriber and dependent searches, the unique-ID rule, dates before and after coverage, name normalization, general and specific service type inquiries, accumulator math after claims, authorization flags, AAA codes for each failure, and response time against the 20-second rule."
+   }
+  ]
+ },
+ {
+  "ch": "08",
+  "title": "Prior Authorization (278 and FHIR)",
+  "summary": null,
+  "sources": {
+   "chapter": "ch08-prior-authorization-278-v0.6.html",
+   "extras": "ch08-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane's request pended at 9:16 on February 23. Who acts next, and what is the fastest way to move it?",
+    "a": "Bluebonnet. Upload the exam findings the plan asked for (through the portal, or as the plan instructs), and reference the case. Including them in the first request would have avoided the pend."
+   },
+   {
+    "track": "A",
+    "q": "A Medicare Advantage member's standard request for a medical item (not a drug) arrives on a Monday, and no extension applies. By when must the plan decide?",
+    "a": "Within 7 calendar days of receiving it, under CMS-0057-F (72 hours if expedited), and with a specific reason if denied."
+   },
+   {
+    "track": "A",
+    "q": "Bluebonnet changes Jane's scan from \"without contrast\" to \"with contrast\" on the day of the scan. What should happen, and when?",
+    "a": "Ask Lone Peak to change the approved procedure, before the scan if possible, or promptly after if the change was clinically necessary. Otherwise the code on the claim will not match the approval."
+   },
+   {
+    "track": "A",
+    "q": "Is Jane's approval a promise that Lone Peak will pay for the MRI?",
+    "a": "No. It says the service meets coverage criteria. The claim still needs Jane to be eligible on the date of service, the details to match, and her cost sharing applies."
+   },
+   {
+    "track": "B",
+    "q": "A 278 response carries HCR*A3. What does it mean, and what must the plan also give under CMS-0057-F if the member is in Medicaid managed care?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "Where in the 278 is the servicing provider, and why does it matter for the claim?",
+    "a": "In 2010F (and sometimes 2010EA) as NM1*SJ with an NPI. Many payers match the claim's rendering or billing provider to it; a different provider can mean \"no authorization found.\""
+   },
+   {
+    "track": "B",
+    "q": "Jane is the patient. Why is there no 2000D level in her 278?",
+    "a": "Because a dependent level appears only when the patient is a dependent. Jane is the subscriber and the patient, so the patient event hangs under 2000C."
+   },
+   {
+    "track": "B",
+    "q": "Which federal rule requires a FHIR prior authorization API, for which payers, from when?",
+    "a": "CMS-0057-F, for Medicare Advantage organizations, Medicaid and CHIP programs and their managed care plans, and qualified health plans on the federally facilitated exchanges, from January 1, 2027, excluding drugs."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the 278?",
+    "a": "The ASC X12 278 is the Health Care Services Review: Request for Review and Response, HIPAA version 005010X217. A provider uses it to request prior authorization, referral certification or admission review, and the plan returns its decision and an approval number in the HCR segment."
+   },
+   {
+    "q": "Walk me through the 278 hierarchy.",
+    "a": "2000A UMO, 2000B requester, 2000C subscriber, 2000D dependent if the patient is a dependent, 2000E patient event with UM, diagnoses and the overall decision, and 2000F service with each procedure, its decision and the servicing provider in 2010F."
+   },
+   {
+    "q": "What are the HCR action codes?",
+    "a": "HCR01 carries the decision: A1 certified in total, A2 certified partial, A3 not certified, A4 pended, A6 modified, among others. HCR02 is the approval number, and HCR03 a reason code. I would confirm the exact list in the TR3."
+   },
+   {
+    "q": "What are the decision timeframes?",
+    "a": "For Medicare Advantage, Medicaid and CHIP under CMS-0057-F: 72 hours expedited and 7 calendar days standard, from January 1, 2026. Employer plans follow the Department of Labor rule, 72 hours urgent and up to 15 days standard. Qualified health plans on the federally facilitated exchanges (FFEs) are excluded from the CMS-0057-F timeframes."
+   },
+   {
+    "q": "Why might an approved service still deny?",
+    "a": "The claim must match the approval: member, procedure, units, dates and often the servicing provider. If the site changes, as when a scan moves to another imaging center, the approval needs updating first, or the claim may find no match."
+   },
+   {
+    "q": "How are clinical notes sent with a 278?",
+    "a": "The 278 can only say documents exist, using PWK with a control number. The notes themselves usually go by portal or fax. The FHIR DTR guide and future attachment standards are meant to close that gap."
+   },
+   {
+    "q": "What does CMS-0057-F require?",
+    "a": "For impacted payers: decision timeframes and specific denial reasons from 2026, public prior authorization metrics from March 31, 2026, and Patient Access, Provider Access, Payer-to-Payer and Prior Authorization APIs, with the PA API from January 1, 2027. Drugs are excluded."
+   },
+   {
+    "q": "What are CRD, DTR and PAS?",
+    "a": "HL7 Da Vinci FHIR implementation guides. CRD tells the ordering system whether approval is needed. DTR gathers the documentation. PAS submits the request and returns the decision, and maps to the X12 278 where needed."
+   },
+   {
+    "q": "What is the status of the 278 under HIPAA?",
+    "a": "It remains the adopted standard. HHS announced enforcement discretion for covered entities that use an all-FHIR prior authorization API, and CMS-0062-P, proposed in April 2026, would replace the 278 with FHIR. I would check the current status before advising."
+   },
+   {
+    "q": "How would you test a prior authorization system?",
+    "a": "Approve, pend, partial, deny and expedited paths; timeframe tracking; revisions to provider, code, units and dates; matching claims to approvals; duplicate requests; and the same request through both the 278 and FHIR to confirm one case and one decision."
+   }
+  ]
+ },
+ {
+  "ch": "09",
+  "title": "Paper First: What a Claim Carries, and the Codes Inside",
+  "summary": null,
+  "sources": {
+   "chapter": "ch09-paper-first-v0.6.html",
+   "extras": "ch09-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Capitol mails a paper claim for Jane. Why might Lone Peak return it unprocessed instead of entering it?",
+    "a": "Many payers return paper claims that are on the wrong form version, unreadable, or (for Medicare and many plans) from providers who are required to bill electronically. Returned paper claims never enter the system, so there is no claim number to track."
+   },
+   {
+    "track": "A",
+    "q": "The scan was done at a hospital outpatient department. Which form does the hospital use for its part of the bill, and who bills the radiologist's reading?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "A keyer at the payer types 900000132 instead of 900000123. What does the provider see, and whose error is it?",
+    "a": "Usually a rejection or a \"member not found\" letter. It is the payer's keying error, but the provider bears the delay, which is one more reason to bill electronically."
+   },
+   {
+    "track": "A",
+    "q": "Why does the payer care which diagnosis each service line points to?",
+    "a": "Medical necessity is checked line by line: the diagnosis a line points to must support that service. A wrong pointer can deny a service that was medically needed."
+   },
+   {
+    "track": "B",
+    "q": "Where does the paper form's prior authorization box go in the 837P?",
+    "a": "Loop 2300 REF*G1 (prior authorization number)."
+   },
+   {
+    "track": "B",
+    "q": "A claim has two lines of $925.00 each and CLM02 = 1950. What happens?",
+    "a": "The claim is out of balance: CLM02 must equal the sum of the line charges (1850). It is rejected at the front end, by the 999 or 277CA depending on the payer's edits."
+   },
+   {
+    "track": "B",
+    "q": "What tells an 837I which setting the claim is from, and what plays that role on an 837P?",
+    "a": "The 837I uses CLM05-1 facility type code (with the frequency code, the type of bill). The 837P uses CLM05-1 place of service code."
+   },
+   {
+    "track": "B",
+    "q": "On an 837P, a line has no SV105. Which place of service applies?",
+    "a": "The claim-level place of service in CLM05-1. SV105 is used only when a line differs from the claim."
+   },
+   {
+    "track": "A",
+    "q": "A left knee MRI claim lists a right knee diagnosis. Is that a front-end rejection or something else?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "An 837P sends a diagnosis with qualifier ABF in HI01. What is wrong?",
+    "a": "HI01 holds the principal diagnosis and needs qualifier ABK; ABF is for other diagnoses in HI02 onward. The 999 or the payer's front end rejects it."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the difference between a professional and an institutional claim?",
+    "a": "A professional claim bills a practitioner's or supplier's services on the CMS-1500 or 837P. An institutional claim bills a facility's services on the UB-04 or 837I, using revenue codes and a type of bill."
+   },
+   {
+    "q": "What is the type of bill?",
+    "a": "A code on institutional claims that combines the facility type and the claim frequency, such as hospital outpatient, original claim. In the 837I it is in CLM05."
+   },
+   {
+    "q": "What is a place of service code?",
+    "a": "A two-digit code on professional claims saying where the service was done, such as office or outpatient hospital. It is in CLM05-1 and, when a line differs, SV105."
+   },
+   {
+    "q": "What is a revenue code?",
+    "a": "A four-digit code on facility claims that identifies the department or kind of service, such as radiology or pharmacy. It drives much of facility pricing."
+   },
+   {
+    "q": "What is a diagnosis pointer?",
+    "a": "A link from each service line to one or more diagnoses on the claim. It shows why each service was done and drives line-level medical necessity checks."
+   },
+   {
+    "q": "Must providers bill Medicare electronically?",
+    "a": "Generally yes. Under the Administrative Simplification Compliance Act, Medicare requires electronic claims except for small providers and other listed exceptions."
+   },
+   {
+    "q": "How do payers process paper claims?",
+    "a": "Scan, recognize and key the data, then validate it and create the same claim record an electronic claim would create. It is slower and adds keying errors."
+   },
+   {
+    "q": "Why can one visit produce two claims?",
+    "a": "In facility settings the hospital bills its part on an institutional claim and the doctor bills the professional part, such as the reading, separately."
+   },
+   {
+    "q": "Where does a prior authorization number go on a claim?",
+    "a": "Item 23 on the CMS-1500, the treatment authorization area on the UB-04, and REF*G1 in loop 2300 of the 837."
+   },
+   {
+    "q": "How would you test claim forms and mapping?",
+    "a": "Send the same claim on paper and electronically and compare the stored records; test each required area missing, wrong pointers, unbalanced totals, wrong claim type and missing approvals."
+   }
+  ]
+ },
+ {
+  "ch": "10",
+  "title": "Pharmacy vs. Medical Claims",
+  "summary": null,
+  "sources": {
+   "chapter": "ch10-pharmacy-vs-medical-v0.6.html",
+   "extras": "ch10-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Why does a pharmacy reject usually not need an appeal?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "Jane reached her family out-of-pocket limit in October, but the pharmacy still charged her a copay in November. What should member services check?",
+    "a": "Whether Sagebrush's and Lone Peak's accumulator files are current, and whether the October medical costs reached Sagebrush. A late or failed file is the usual cause."
+   },
+   {
+    "track": "A",
+    "q": "A patient gets an injection at the doctor's office. Does the PBM see that claim?",
+    "a": "No. A drug given in the clinic is usually billed by the clinic on an 837P to the medical plan, with a HCPCS code and the NDC."
+   },
+   {
+    "track": "B",
+    "q": "The response header status is R. Was Leo's claim adjudicated?",
+    "a": "No. A header R means the whole transmission failed (for example, a bad BIN or format), like a TA1 (interchange acknowledgment) rejection; no claim inside was processed."
+   },
+   {
+    "track": "B",
+    "q": "A response shows AN = P and F5 = 100{. What does the patient pay?",
+    "a": "$10.00: overpunch \"{\" means the last digit is 0 and the amount is positive."
+   },
+   {
+    "track": "B",
+    "q": "Where does the NDC go on an 837P line for a drug given in a clinic?",
+    "a": "In loop 2410: LIN with qualifier N4 and the 11-digit NDC, and CTP with the quantity and unit of the NDC product."
+   }
+  ],
+  "interview": [
+   {
+    "q": "Which code sets does HIPAA require on claims?",
+    "a": "ICD-10-CM for diagnoses, ICD-10-PCS for inpatient hospital procedures, HCPCS including CPT for services, supplies and drugs given in clinics, CDT for dental, and NDC for retail pharmacy drugs."
+   },
+   {
+    "q": "What is the difference between CPT and HCPCS Level II?",
+    "a": "CPT, owned and licensed by the American Medical Association, is HCPCS Level I and covers professional services. HCPCS Level II, maintained by CMS, covers supplies, equipment, drugs given in clinics and some services."
+   },
+   {
+    "q": "What standard do pharmacy claims use?",
+    "a": "The NCPDP Telecommunication Standard, version D.0 under HIPAA today, moving to F6 (with Batch 15) in a transition from August 14, 2027 to required use on April 14, 2028."
+   },
+   {
+    "q": "What is a PBM?",
+    "a": "A pharmacy benefit manager: the company a plan hires to run its drug benefit. It keeps the formulary, decides pharmacy claims in real time, contracts with pharmacies, pays them, and often handles rebates."
+   },
+   {
+    "q": "What is a person code?",
+    "a": "A number that tells apart family members sharing one card holder ID. A wrong person code is one of the most common pharmacy rejects."
+   },
+   {
+    "q": "How is a pharmacy reject different from a medical denial?",
+    "a": "A reject is an immediate \"no\" on a claim that was never paid; the pharmacy fixes and resends. A denial is a decision on an accepted claim and leads to appeal rights."
+   },
+   {
+    "q": "What is DUR?",
+    "a": "Drug utilization review: automatic safety checks on each fill, such as interactions, duplicate therapy, dose and refill timing. Pharmacists can override with reason codes when appropriate."
+   },
+   {
+    "q": "How are pharmacies paid?",
+    "a": "The PBM pays on a payment cycle, usually with an X12 835 remittance, not at the time of the claim."
+   },
+   {
+    "q": "Where does a drug given in a clinic get billed?",
+    "a": "Usually on an 837P to the medical plan, with a HCPCS drug code and units on SV1, and the NDC and quantity in loop 2410 LIN and CTP."
+   },
+   {
+    "q": "How would you test coding and pharmacy claims?",
+    "a": "Codes valid and invalid on the date of service, wrong qualifiers, diagnosis-procedure mismatches, drug units; for pharmacy, person codes, formulary and prior authorization rejects, price below copay, reversals and accumulator updates both ways."
+   }
+  ]
+ },
+ {
+  "ch": "11",
+  "title": "Electronic Claims (837P, 837I, 837D)",
+  "summary": null,
+  "sources": {
+   "chapter": "ch11-electronic-claims-837-v0.6.html",
+   "extras": "ch11-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane's March 5 claim was rejected. Should Capitol send a replacement claim (frequency 7)?",
+    "a": "No. The rejected claim never entered adjudication and has no payer claim number, so there is nothing to replace. Send a corrected new claim (frequency 1), as Dana did on March 9."
+   },
+   {
+    "track": "A",
+    "q": "The 999 for Capitol's March 5 file said \"accepted.\" Why was Dana still right to worry?",
+    "a": "The 999 only says the file was built correctly. The 277CA says whether each claim was accepted, and it rejected Jane's claim."
+   },
+   {
+    "track": "A",
+    "q": "A hospital bills an outpatient surgery. How many claims, and which types, would you expect?",
+    "a": "Two: an 837P from the surgeon (and often one from the anesthesiologist), and an 837I from the hospital for the facility charges."
+   },
+   {
+    "track": "A",
+    "q": "Capitol's contract has a 180-day filing deadline. If Dana had never noticed the rejection, by when would the claim have had to be filed?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "Which loop and segment carry the approval number, and what qualifier?",
+    "a": "Loop 2300, REF with qualifier G1 (prior authorization). The payer claim number for replacements is REF*F8."
+   },
+   {
+    "track": "B",
+    "q": "Leo's claim has HL*3*2*23*0. What does that level mean, and why does Jane's MRI claim not have it?",
+    "a": "It is the patient level (2000C), used when the patient is a dependent without a unique ID. Jane is the subscriber and the patient, so her subscriber level has HL04 = 0 and no 2000C."
+   },
+   {
+    "track": "B",
+    "q": "A replacement claim is rejected with \"original claim not found.\" Which two elements do you check first?",
+    "a": "CLM05-3 (must be 7) and REF*F8 (must match the payer's claim number exactly). Also confirm the member and provider match the original claim."
+   },
+   {
+    "track": "B",
+    "q": "In SV1*HC:73721*1850*UN*1***1, what does the final 1 point to?",
+    "a": "The diagnosis pointer: the first diagnosis in the HI segment, M25.562."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What are the three 837s?",
+    "a": "The ASC X12 837 Health Care Claim comes in three HIPAA implementation guides: Professional 005010X222A1, Institutional 005010X223A2 and Dental 005010X224A2. All use transaction set 837 and functional group HC; the guide named in ST03 tells the payer which one it is."
+   },
+   {
+    "q": "What is the difference between a rejection and a denial?",
+    "a": "A rejection happens at the front door, in the 999 or 277CA, before adjudication; the claim gets no payer claim number and has no appeal rights, so you fix it and send a new claim. A denial is an adjudication decision reported in the 835; you correct with a replacement or you appeal."
+   },
+   {
+    "q": "How do you send a corrected claim?",
+    "a": "Send the full claim with CLM05-3 = 7 and REF*F8 carrying the payer's claim number for the claim being replaced. Use 8 to void. Never resend a processed claim as an original, because the duplicate edit will deny it."
+   },
+   {
+    "q": "Describe the 837P hierarchy.",
+    "a": "2000A billing provider, 2000B subscriber with SBR and the payer, 2000C patient only when the patient is a dependent without a unique ID, then the 2300 claim and 2400 service lines."
+   },
+   {
+    "q": "Where do you find the prior authorization number?",
+    "a": "In loop 2300, REF with qualifier G1. A referral number uses 9F."
+   },
+   {
+    "q": "What is CLM01?",
+    "a": "The patient control number, the provider's own claim ID. The payer echoes it in the 835 CLP01, which is how the provider matches payments to claims."
+   },
+   {
+    "q": "How do the 999 and 277CA differ?",
+    "a": "The 999 reports whether the file or transaction set passed implementation-guide checks. The 277CA reports, claim by claim, whether the payer accepted each claim into its system, often with the payer claim number."
+   },
+   {
+    "q": "What does SBR tell you?",
+    "a": "Payer responsibility (primary, secondary, tertiary), the relationship of the patient to the subscriber (18 when they are the same), the group number, and the claim filing indicator such as CI for commercial."
+   },
+   {
+    "q": "How does an 837I differ from an 837P?",
+    "a": "The 837I bills facility charges with type of bill, revenue codes on SV2 lines, admission data and value and occurrence codes, and inpatient payment often by DRG. The 837P bills per procedure on SV1 lines with place of service."
+   },
+   {
+    "q": "What changes for attachments?",
+    "a": "CMS-0053-F, final in March 2026, adopts the X12 275 and 277 version 6020, HL7 C-CDA documents and electronic signatures for claims attachments, with compliance by May 26, 2028. Prior authorization attachments were not finalized."
+   }
+  ]
+ },
+ {
+  "ch": "12",
+  "title": "The Adjudication Engine",
+  "summary": null,
+  "sources": {
+   "chapter": "ch12-adjudication-engine-v0.7.html",
+   "extras": "ch12-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Is a pended claim denied? What should a biller do while a claim is pended?",
+    "a": "No. A pended claim is still in adjudication and can still pay. Check status (Chapter 15), answer any request for information quickly, and do not send a duplicate claim."
+   },
+   {
+    "track": "A",
+    "q": "Jane's March 5 claim and her March 9 claim were for the same scan. Why did the March 9 claim not fail the duplicate check?",
+    "a": "The March 5 claim was rejected at the front door and never got a claim number, so there was nothing on file to duplicate. Had it been accepted and pended, the March 9 claim might have been flagged as a duplicate."
+   },
+   {
+    "track": "A",
+    "q": "Why was Leo's claim paid with no human touch while Jane's stopped?",
+    "a": "Office visits need no approval, the copay was fixed, and the data was clean. Jane's MRI needed an approval match, which failed."
+   },
+   {
+    "track": "A",
+    "q": "Could Capitol have avoided the denial? Name two points where it could have been caught.",
+    "a": "At scheduling, by asking Bluebonnet or Lone Peak to update the approval's servicing provider (Chapter 8), and at billing, by checking the approval and putting its number in REF*G1. A prior check of the approval's provider would have shown the mismatch."
+   },
+   {
+    "track": "A",
+    "q": "Jane's April claim is reversed in June by mistake and not reprocessed, and no other claims change her deductible. What happens to her next MRI claim in July?",
+    "a": "If the reversal did not give back the $500 deductible, Jane's deductible still shows as met in July, but the April payment is gone: claims will be priced as if she had already paid it. If it did give it back and the April claim is not reprocessed, Jane may pay the deductible twice. Either way the accumulator is wrong."
+   },
+   {
+    "track": "B",
+    "q": "Which 837 segment would have carried the approval number, and would it have prevented the pend?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "A claim denies with CARC 18. Which 837 fields do you compare, and with what?",
+    "a": "Member ID, provider NPI, service date (DTP*472), procedure code and modifiers (SV1), charge and units, and claim frequency (CLM05-3), against paid and in-process claims. A replacement (frequency 7) should not hit the duplicate edit; a second original (frequency 1) can."
+   },
+   {
+    "track": "B",
+    "q": "A claim denies with CARC 31 although the member has an active card. Name two likely data causes.",
+    "a": "A member ID keyed wrong or an old ID, a dependent sent as the subscriber (Chapter 7), a birth date mismatch, or a new member not yet loaded from the 834 (Chapter 6)."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is claims adjudication?",
+    "a": "The payer's process of deciding a claim: confirming the member and provider, checking duplicates, coding, approvals and benefits, pricing the service and applying cost sharing, then finalizing it as paid or denied."
+   },
+   {
+    "q": "What is the difference between a rejection, a pend and a denial?",
+    "a": "A rejection happens at intake: the claim never enters adjudication and gets no claim number. A pend holds a claim inside adjudication for a person or information. A denial is a final decision that the claim, or a line, is not payable."
+   },
+   {
+    "q": "What is auto-adjudication?",
+    "a": "Finalizing a claim with no human touch. Payers track the rate and raise it with clean reference data, clear rules and better edits."
+   },
+   {
+    "q": "What are common pend reasons?",
+    "a": "Approval mismatch, medical review, suspected other coverage, accident questionnaires, manual pricing, high-dollar review, suspect duplicates, and provider record problems."
+   },
+   {
+    "q": "How does a payer detect duplicates?",
+    "a": "By comparing member, provider, service date, procedure, modifiers, units and charge with paid and in-process claims, and by claim frequency. Exact matches deny; near matches often pend for review."
+   },
+   {
+    "q": "What is an accumulator, and why does it matter in testing?",
+    "a": "The member's running totals, such as deductible and out-of-pocket. Each claim reads and writes them, so reversals must give amounts back. Test claims that cross a threshold and claims that are reversed."
+   },
+   {
+    "q": "How do adjudication results reach the provider?",
+    "a": "Through the 277 claim status response and the 835: CLP02 for the claim status, and CAS group and reason codes with remark codes for each adjustment."
+   },
+   {
+    "q": "Are adjudication rules standardized by HIPAA?",
+    "a": "No. HIPAA standardizes the transactions and code sets. The decision logic is the payer's, within its contracts, plan documents and the laws that apply, such as prompt-pay rules."
+   },
+   {
+    "q": "What happens when a finalized claim is reprocessed?",
+    "a": "The original is reversed and the claim is adjudicated again, often under a new claim number. Both appear on the next 835."
+   },
+   {
+    "q": "How would you test an adjudication change?",
+    "a": "One test claim per checkpoint path: pass, pend and deny. Add boundary cases such as dates at coverage edges, deductible crossings and reversals, and compare 835 output with expected codes."
+   }
+  ]
+ },
+ {
+  "ch": "13",
+  "title": "Pricing, Reimbursement & the No Surprises Act",
+  "summary": null,
+  "sources": {
+   "chapter": "ch13-pricing-reimbursement-nsa-v0.6.html",
+   "extras": "ch13-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane asks whether she can negotiate Capitol's $1,850 charge down. What do you tell her?",
+    "a": "She owes the patient share of the allowed amount, $522.48; the $1,850 does not apply to her because Capitol wrote off $1,237.60 under its contract. Any payment plan for the $522.48 is between her and Capitol."
+   },
+   {
+    "track": "A",
+    "q": "If Capitol had billed $500 for the MRI, what would Lone Peak have allowed, and what would Jane have owed? (Assume the lesser-of clause, a covered service and her full $500 deductible still unmet.)",
+    "a": "Under a lesser-of contract, $500. All of it would go to her deductible: she would owe $500 and the plan would pay $0."
+   },
+   {
+    "track": "A",
+    "q": "Why does a provider care whether the plan pays by fee schedule or by percent of charges?",
+    "a": "Under a fee schedule, raising charges does not raise payment; under percent of charges it does. It also changes who carries the risk if costs rise."
+   },
+   {
+    "track": "A",
+    "q": "Omar gets a bill from Hilltop for $944. What is wrong, and what can he do?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "A doctor's office says a new Medicare conversion factor changed its commercial payments. How could that be?",
+    "a": "Many commercial contracts set fees as a percentage of Medicare, sometimes tied to the current year's Medicare rates."
+   },
+   {
+    "track": "B",
+    "q": "On an 835 line, SVC02 = 300, CAS*CO*45*120, CAS*PR*3*25, AMT*B6 = 180. What is SVC03?",
+    "a": "300 − 120 − 25 = 155. Check: allowed 180 − copay 25 = 155."
+   },
+   {
+    "track": "B",
+    "q": "Which 835 element tells an out-of-network provider that it may start federal IDR?",
+    "a": "The remark code in the 2110 LQ*HE segment, for example N877 or N876."
+   },
+   {
+    "track": "B",
+    "q": "A claim for a hospital stay paid by case rate shows CLP11 and CLP12. What are they?",
+    "a": "CLP11 is the diagnosis related group code and CLP12 its weight, used to compute the case rate."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the difference between billed charge and allowed amount?",
+    "a": "The billed charge is the provider's list price. The allowed amount is what the plan recognizes under the provider's contract or its out-of-network rule; the plan and the patient split it, and a network provider writes off the rest."
+   },
+   {
+    "q": "Name the main reimbursement methods.",
+    "a": "Fee schedule, percent of charges, per diem, case rate such as DRG, APC for outpatient, bundled payments, and capitation. They differ in who carries cost risk."
+   },
+   {
+    "q": "How does Medicare's physician fee schedule work?",
+    "a": "Each service has relative value units for work, practice expense and malpractice, adjusted by geographic indexes and multiplied by an annual conversion factor. Many commercial fee schedules are set as a percentage of it."
+   },
+   {
+    "q": "What is a \"lesser of\" provision?",
+    "a": "The plan pays the lower of the billed charge or the contracted fee, so a charge below the fee reduces payment."
+   },
+   {
+    "q": "Where do you see pricing on an 835?",
+    "a": "In 2110: SVC02 charge, CAS adjustments such as CO 45, AMT*B6 allowed, SVC03 paid, and LQ remark codes. Case rates show the DRG in CLP11 and CLP12."
+   },
+   {
+    "q": "What does the No Surprises Act do?",
+    "a": "Since 2022 it bars balance billing for emergency care, for out-of-network providers at in-network facilities in most cases, and for air ambulances. Patients pay in-network cost sharing; plans and providers settle payment through negotiation and independent dispute resolution."
+   },
+   {
+    "q": "What is the QPA?",
+    "a": "The qualifying payment amount, roughly the plan's median contracted rate for the service in the area. It is usually the recognized amount for patient cost sharing under the NSA and one factor in IDR."
+   },
+   {
+    "q": "How does an 835 signal NSA status?",
+    "a": "Through required remark codes in the 2110 LQ segment, such as N877 for an initial payment that may go to federal IDR, or N871 when state law applies."
+   },
+   {
+    "q": "What is the HCP segment?",
+    "a": "The 837's pricing/repricing segment, used by third-party repricers to pass a repriced allowed amount, savings and pricing method to the payer."
+   },
+   {
+    "q": "How would you test a fee schedule update?",
+    "a": "Claims on the last day of the old schedule and the first of the new one, charges above and below the fee, component modifiers, multiple procedures, units, network and out-of-network providers, and a reprocessed claim."
+   }
+  ]
+ },
+ {
+  "ch": "14",
+  "title": "Coordination of Benefits & Crossovers",
+  "summary": null,
+  "sources": {
+   "chapter": "ch14-cob-crossovers-v0.6.html",
+   "extras": "ch14-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Marcus says, \"Jane's plan is better, so make it primary.\" Can he choose?",
+    "a": "No. The order comes from the plans' rules, not the member's choice. Granite covers him as an employee, so it pays first for him."
+   },
+   {
+    "track": "A",
+    "q": "Suppose a child of both parents is covered on Jane's family plan and on Marcus's. Jane was born March 12, Marcus January 27. Which plan pays first for the child?",
+    "a": "Under the birthday rule, the parent whose birthday comes first in the year: Marcus (January 27), so his plan, if it covers the child. Leo is not on Granite in Jane's case file."
+   },
+   {
+    "track": "A",
+    "q": "Why did Barton Creek refund Marcus $75?",
+    "a": "With Granite primary and Lone Peak secondary, Marcus's total share fell to $0. He had paid Lone Peak's $75 copay at the desk in July."
+   },
+   {
+    "track": "A",
+    "q": "A 67-year-old still working at a company with 300 employees has employer coverage and Medicare. Who pays first?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "Lone Peak finds other coverage for a member with 40 paid claims over 18 months. What limits what it can recover?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "Barton Creek's secondary claim had SVD01 = GRANITE but 2330B NM109 = GMI01. What happens?",
+    "a": "The payer cannot link the line results to the other payer, and many payers reject or deny the claim. SVD01 must match the 2330B payer ID."
+   },
+   {
+    "track": "B",
+    "q": "Granite's line shows CAS*CO*45*75 and CAS*PR*3*50, and paid 85. Barton Creek copies only the PR line into 2430. Why will the claim fail?",
+    "a": "The 2430 line no longer balances: 210 ≠ 85 + 50. Copy every adjustment the primary reported, with the same group and reason codes."
+   },
+   {
+    "track": "B",
+    "q": "What does CLP02 19 on a Medicare remittance tell a provider?",
+    "held": true
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is coordination of benefits?",
+    "a": "The rules that decide which plan pays first when a person has more than one, and how later plans pay, so that total payments do not exceed the allowable expense."
+   },
+   {
+    "q": "Explain the birthday rule.",
+    "a": "For a child of married or cohabiting parents, the plan of the parent whose birthday (month and day, not year) is earlier in the calendar year pays first."
+   },
+   {
+    "q": "Which plan is primary for an employee covered as a dependent on a spouse's plan?",
+    "a": "The plan covering the person as an employee is primary; the spouse's plan, which covers them as a dependent, is secondary."
+   },
+   {
+    "q": "How does a secondary plan calculate payment under standard COB?",
+    "a": "It figures what it would pay as primary, then pays the lesser of that amount and the remaining allowable expense after the primary paid."
+   },
+   {
+    "q": "How does the 837 carry primary payment information?",
+    "a": "2000B SBR01 gives this payer's position; 2320 holds each other payer's subscriber information and paid amount (AMT*D); 2330A and 2330B name the other subscriber and payer; 2430 carries line results with SVD, CAS and DTP*573."
+   },
+   {
+    "q": "What is CARC 23?",
+    "a": "The impact of prior payers' adjudication, including payments and adjustments; secondary payers report the primary's payment with it, often in group OA."
+   },
+   {
+    "q": "What is a Medicare crossover?",
+    "a": "After Medicare processes a claim, it automatically forwards the claim and payment data to a supplemental payer under an agreement with CMS, so the provider does not bill the supplemental payer separately."
+   },
+   {
+    "q": "When is Medicare secondary?",
+    "a": "Common cases: the beneficiary or spouse is still working at an employer with 20 or more employees; disability with a large group plan; the end-stage renal disease coordination period; and accident, liability, no-fault or workers' compensation claims."
+   },
+   {
+    "q": "What is the difference between cost avoidance and pay and chase?",
+    "a": "Cost avoidance holds or denies the claim until the primary pays; pay and chase pays now and recovers later."
+   },
+   {
+    "q": "How would you test COB?",
+    "a": "Secondary claims with partial, full and zero primary payments; out-of-balance 2430; mismatched payer IDs; SBR01 disagreeing with the payer's record; retroactive other coverage; non-duplication plans; tertiary payers."
+   }
+  ]
+ },
+ {
+  "ch": "15",
+  "title": "Claim Status (276/277)",
+  "summary": null,
+  "sources": {
+   "chapter": "ch15-claim-status-276-277-v0.6.html",
+   "extras": "ch15-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "On March 6, Dana checks status for Jane's March 5 claim and gets \"not found.\" Why?",
+    "a": "The March 5 claim was rejected at the front door and never got a payer claim number. There is nothing to find. The 277CA already gave the answer."
+   },
+   {
+    "track": "A",
+    "q": "The status says \"pending, waiting for information from the patient.\" What should the office do?",
+    "a": "Call the patient: the payer usually sent a questionnaire, often about other insurance or an accident. Once the patient answers, the claim can move."
+   },
+   {
+    "track": "A",
+    "q": "Dana has the March 24 status (denied, $0). Should she send a replacement claim right away?",
+    "a": "Not yet. Read the 835 for the adjustment reason first. In Jane's case the reason was an approval naming a different provider, which a replacement alone would not fix (Chapter 17)."
+   },
+   {
+    "track": "A",
+    "q": "Which answer family would you expect on April 20 for claim 27106000233?",
+    "a": "Finalized, with payment, once Lone Peak reprocessed the claim on April 16; the payment itself was dated April 23."
+   },
+   {
+    "track": "B",
+    "q": "Which REF qualifier carries the payer claim number in a 276, and which carries the provider's patient control number?",
+    "a": "REF*1K for the payer claim control number; REF*EJ for the patient control (account) number."
+   },
+   {
+    "track": "B",
+    "q": "Read STC*P2:20:PR*20270316**1850*0. What are its three parts?",
+    "a": "Category P2 (pending, payer review), status code 20, entity PR (the payer); then the status date and the total charge."
+   },
+   {
+    "track": "B",
+    "q": "Why does a 276 have an HL 19 level that a 270 does not?",
+    "a": "Claim status is organized by the provider who rendered or billed the service; HL 19 identifies that provider, separate from the receiver of the answer (HL 21)."
+   },
+   {
+    "track": "B",
+    "q": "A 276 sends AMT*T3*1800 for a $1,850 claim. What might happen?",
+    "a": "Many payers use the charge as a search key, so the claim may come back \"not found.\" Send the exact total charge from the claim."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What are the 276 and 277?",
+    "a": "The ASC X12 276/277 Health Care Claim Status Request and Response, HIPAA version 005010X212. A provider asks where a claim is; the payer answers with a status category, status code and entity in the STC segment."
+   },
+   {
+    "q": "How is the 277 different from the 277CA?",
+    "a": "The 277CA, X214, is an unsolicited acknowledgment after an 837, saying whether each claim was accepted. The 277 status response, X212, answers a 276 inquiry at any later time. Both use transaction set 277."
+   },
+   {
+    "q": "What is in the STC segment?",
+    "a": "STC01 is a composite: category code, status code and entity code. Then the status date, total charge, amount paid, and payment details such as dates and check numbers."
+   },
+   {
+    "q": "What are the category families?",
+    "a": "Acknowledged (A), pending (P), finalized (F), requests for information (R), data search unsuccessful, meaning not found (D), and errors (E). Finalized covers paid, denied and revised."
+   },
+   {
+    "q": "Which identifiers should a 276 carry?",
+    "a": "The payer claim control number in REF*1K when known, the patient control number in REF*EJ, the total charge in AMT*T3, service dates in DTP*472, plus the provider and member IDs."
+   },
+   {
+    "q": "Why might a payer return \"not found\"?",
+    "a": "The claim never got in, the keys do not match (charge, dates, NPI, member), or the question went to the wrong payer, such as Medicare instead of a Medicare Advantage plan."
+   },
+   {
+    "q": "Describe the 276 hierarchy.",
+    "a": "2000A payer (20), 2000B information receiver (21), 2000C service provider (19), 2000D subscriber (22), and 2000E dependent (23) when needed, with the claim in 2200D or 2200E."
+   },
+   {
+    "q": "Are there operating rules for claim status?",
+    "a": "Yes. CAQH CORE claim status operating rules were adopted under HIPAA from January 1, 2013, requiring health plans to provide real-time online claim status, with connectivity and response-time rules."
+   },
+   {
+    "q": "When should an office not send a 276?",
+    "a": "Before the payer's normal cycle, for claims rejected at the front door, or after the 835 arrived. The 277CA and 835 give better answers then."
+   },
+   {
+    "q": "How would you test claim status?",
+    "a": "Search with and without the payer claim number, mismatched keys, pended, denied, paid and reprocessed claims, dependents, line-level status, and response times."
+   }
+  ]
+ },
+ {
+  "ch": "16",
+  "title": "EOB vs ERA (835) & Reconciliation",
+  "summary": null,
+  "sources": {
+   "chapter": "ch16-eob-era-835-v0.7.html",
+   "extras": "ch16-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane's April EOB says the plan paid $89.92. Capitol's bill says she owes $522.48. Is the bill wrong?",
+    "a": "No. The patient share is the PR adjustments: $500.00 deductible + $22.48 coinsurance = $522.48. The EOB's \"you may owe\" line says the same. The plan's payment is not the patient's share."
+   },
+   {
+    "track": "A",
+    "q": "Dana expected $89.92 from Lone Peak on April 23 and found a $64.92 deposit. Where does she look first?",
+    "a": "The PLB segment at the end of the same 835. A WO adjustment of $25.00 recovered an earlier overpayment on another patient's claim, so the deposit is $89.92 − $25.00."
+   },
+   {
+    "track": "A",
+    "q": "In late March, before the appeal, Capitol's system sends Jane a statement for $1,850.00. Should it have?",
+    "a": "No. The denial was CO 296 (approval on file for another provider): provider liability under the network contract. Capitol's remedy was the appeal (Chapter 17), not the patient. The statement should be recalled."
+   },
+   {
+    "track": "A",
+    "q": "Why should a payment poster bother with a remittance that pays $0?",
+    "a": "It records the denial and its reason, updates accounts receivable, and starts the appeal clock. Ignoring $0 remittances hides denials."
+   },
+   {
+    "track": "A",
+    "q": "A deposit with trace EFT2704230031 posts on April 23 (a Friday), and by April 29, four business days after the effective date, no 835 has arrived. What next?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "An 835 has CLP04 values 120.00 and 45.50, a PLB WO of 30.00 and a PLB L6 (interest) of −2.15. What should BPR02 be?",
+    "a": "120.00 + 45.50 − 30.00 − (−2.15) = 137.65. Positive PLB amounts reduce the payment; negative ones (such as interest owed to the provider) increase it."
+   },
+   {
+    "track": "B",
+    "q": "How do you tell the reversal CLP from the paid CLP in the April file?",
+    "a": "The reversal has CLP02 22, negated charges and adjustments, and the old payer claim number (27068000451) in CLP07. The paid claim has CLP02 1 and the new number (27106000233)."
+   },
+   {
+    "track": "B",
+    "q": "In CAS*PR*1*500**2*22.48~, what are CAS04, CAS05 and CAS06?",
+    "a": "CAS04 is an optional quantity (empty here); CAS05 is the second reason code (2 = coinsurance); CAS06 is its amount ($22.48). One CAS holds up to six reason/amount/quantity sets under one group code."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the 835?",
+    "a": "The ASC X12 835 Health Care Claim Payment/Advice, HIPAA version 005010X221A1. The payer tells the provider what it paid on each claim and why the rest was adjusted. It usually travels separately from the money."
+   },
+   {
+    "q": "How is an ERA different from an EOB?",
+    "a": "The ERA (835) goes to the provider and covers many patients in one payment. The EOB goes to the member and covers that member's claims. Both must agree on the patient share."
+   },
+   {
+    "q": "What is reassociation?",
+    "a": "Matching an EFT to its 835. The TRN02 trace number in the 835 is also carried in the CCD+ addenda of the ACH entry. Under the CAQH CORE rule, the 835 and EFT are released within three business days of each other."
+   },
+   {
+    "q": "Explain the four group codes.",
+    "a": "CO contractual obligation (provider absorbs), PR patient responsibility, OA other adjustment, PI payer initiated reduction. The group code decides whether the amount can go on the patient's bill."
+   },
+   {
+    "q": "What is a PLB?",
+    "a": "A provider-level adjustment: money that changes the payment total without belonging to a claim in this 835, such as an overpayment recovery, interest or a forwarding balance. A positive amount reduces the payment."
+   },
+   {
+    "q": "How does an 835 balance?",
+    "a": "Each line: charge minus adjustments equals paid. Each claim: same at claim level, and patient responsibility equals the PR adjustments. The transaction: sum of claim payments minus PLB amounts equals BPR02."
+   },
+   {
+    "q": "How does a reprocessed claim appear?",
+    "a": "As a reversal (CLP02 22, amounts negated, old payer claim number) and a new claim (new number, new amounts), usually in the same 835."
+   },
+   {
+    "q": "What are CARCs and RARCs?",
+    "a": "Claim adjustment reason codes say why an amount was adjusted; remittance advice remark codes add detail. Both are external code lists maintained by X12 and updated several times a year."
+   },
+   {
+    "q": "What is BPR01 H?",
+    "a": "Notification only: the 835 explains claims but moves no money, for example when every claim was denied."
+   },
+   {
+    "q": "How would you test 835 posting?",
+    "a": "Paid, denied, reversed and corrected claims; positive and negative PLBs; multiple payees; 835-before-EFT and EFT-before-835; unknown codes; and the three balancing checks."
+   }
+  ]
+ },
+ {
+  "ch": "17",
+  "title": "Corrections, Appeals, Grievances & Audits",
+  "summary": null,
+  "sources": {
+   "chapter": "ch17-corrections-appeals-grievances-audits-v0.7.html",
+   "extras": "ch17-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Jane's March 5 claim was rejected. Should Dana have appealed it?",
+    "a": "No. A rejected claim was never adjudicated and has nothing to appeal. Fix the data and send a new original claim, as she did on March 9."
+   },
+   {
+    "track": "A",
+    "q": "A member calls: \"I want to complain, you denied my physical therapy.\" Grievance or appeal?",
+    "a": "An appeal: the member wants a coverage decision reversed, whatever word they use. Log it as an appeal so the right clock and notices apply."
+   },
+   {
+    "track": "A",
+    "q": "Why did Jane not need to appeal her MRI denial herself?",
+    "a": "The denial was a provider liability (group CO): Capitol could not bill her. Member appeals matter when the member owes the money."
+   },
+   {
+    "track": "A",
+    "q": "A Medicare provider disputes a $150 denial and loses at reconsideration. Can it go to an ALJ in 2027?",
+    "held": true
+   },
+   {
+    "track": "A",
+    "q": "An audit finds a Capitol claim from last year was coded too high. How will Capitol see the recovery?",
+    "a": "As a reversal and corrected claim, or a provider-level adjustment (PLB WO) on a later 835, after a findings letter. Capitol can appeal the finding."
+   },
+   {
+    "track": "B",
+    "q": "A replacement claim has CLM05-3 = 7 but REF*F8 holds Capitol's own claim ID. What happens?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "Capitol wants to cancel a claim sent to the wrong payer that Lone Peak already accepted. What does it send?",
+    "a": "A void: CLM05-3 = 8 with REF*F8 = Lone Peak's claim number, then bill the right payer."
+   },
+   {
+    "track": "B",
+    "q": "Which transaction does a payer use to ask for medical records electronically, and which does the provider use to send them?",
+    "a": "The 277 request for additional information (X213) asks; the 275 attachment answers. CMS-0053-F adopts newer versions with a 2028 compliance date (Chapter 11)."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is the difference between a corrected claim and an appeal?",
+    "a": "A corrected claim fixes data on the claim with a replacement (frequency 7) or void (8). An appeal asks the payer to reverse a decision based on evidence. Use the denial reason to choose."
+   },
+   {
+    "q": "What is REF*F8?",
+    "a": "The payer claim control number of the original claim, required on a replacement or void so the payer can find and reverse the original."
+   },
+   {
+    "q": "Can you correct a rejected claim with frequency 7?",
+    "a": "No. A rejected claim never got a payer claim number. Send a corrected new original claim (frequency 1)."
+   },
+   {
+    "q": "What is the difference between a grievance and an appeal?",
+    "a": "An appeal asks to reverse a coverage or payment decision; a grievance is a complaint about service, access or quality. They have different processes and clocks."
+   },
+   {
+    "q": "What are the federal appeal timelines for employer plans?",
+    "a": "At least 180 days to appeal; decisions within 72 hours for urgent, 30 days for pre-service and 60 days for post-service claims, with external review available under ACA rules for non-grandfathered plans."
+   },
+   {
+    "q": "Name the five levels of Medicare fee-for-service appeals.",
+    "a": "MAC redetermination, QIC reconsideration, ALJ hearing at OMHA (Office of Medicare Hearings and Appeals), Medicare Appeals Council review, and federal district court. In 2027 the ALJ minimum is $200 and court $2,000."
+   },
+   {
+    "q": "How do appeal results reach the provider electronically?",
+    "a": "There is no adopted appeal transaction; the outcome appears on the 835 as a reversal and a new or adjusted claim, or a recovery."
+   },
+   {
+    "q": "How does a payer request medical records electronically?",
+    "a": "With a 277 request for additional information; the provider responds with a 275 attachment or through a portal. CMS-0053-F adopts version 6020 standards with compliance in 2028."
+   },
+   {
+    "q": "What is a post-payment audit?",
+    "a": "A review after payment, such as coding or DRG validation, special investigations, Medicare RAC reviews or MA RADV, which can end in a recovery the provider may appeal."
+   },
+   {
+    "q": "How would you test replacement and void processing?",
+    "a": "Replacement with and without REF*F8, wrong F8, void of a paid claim, replacement of a rejected claim, and replacement of a claim already replaced, checking 835 reversals and accumulators."
+   }
+  ]
+ },
+ {
+  "ch": "18",
+  "title": "Medicare Advantage Encounters and the Plan's Reports from Medicare",
+  "summary": null,
+  "sources": {
+   "chapter": "ch18-ma-encounters-mao-v0.6.html",
+   "extras": "ch18-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Why does Lone Peak send Medicare a claim it already paid?",
+    "a": "Medicare pays Medicare Advantage plans per member, adjusted by risk scores built from diagnoses on accepted encounters. The encounter is the plan's evidence of the services and diagnoses; it also supports program oversight."
+   },
+   {
+    "track": "A",
+    "q": "Walter's doctor documented a condition but did not code it. Can Lone Peak add it, and how?",
+    "a": "Yes, if the medical record supports it: a linked chart review that points to the February 8 encounter and adds the diagnosis."
+   },
+   {
+    "track": "A",
+    "q": "A coder finds a diagnosis on an accepted encounter that the record does not support. What must the plan do?",
+    "a": "Delete it with a linked chart review marked as a delete. Keeping a known unsupported diagnosis risks overpayment findings in an audit (Chapter 17)."
+   },
+   {
+    "track": "A",
+    "q": "Jane is in an employer plan. Does Lone Peak send her claims to CMS as encounters?",
+    "a": "No. Encounter data is for Medicare Advantage (and, separately, Medicaid managed care). Jane's employer plan reports nothing to CMS."
+   },
+   {
+    "track": "B",
+    "q": "The MAO-002 accepted an encounter, but none of its diagnoses appear as eligible on the MAO-004. Name two likely reasons.",
+    "a": "Two different reasons: the service was filtered out (not a risk-adjustment-eligible type, for example lab or diagnostic radiology alone), or the diagnosis was eligible but adds nothing in the payment model. A line rejection on the MAO-002 is another possibility."
+   },
+   {
+    "track": "B",
+    "q": "A chart review has PWK*09*AA but no REF*F8. What is it, and what can it not do?",
+    "a": "An unlinked chart review. It can add diagnoses but cannot delete them, and for payment year 2027 its diagnoses are excluded from risk scores (except for members who changed parent organizations)."
+   },
+   {
+    "track": "B",
+    "q": "An encounter is rejected because 2010BB has no contract ID. Which segment is missing?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "The plan voids an encounter before its MAO-002 arrives. What can go wrong?",
+    "held": true
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is encounter data in Medicare Advantage?",
+    "a": "The plan's record of each covered service, sent to CMS in 837 format with the plan's adjudication. CMS uses it for risk adjustment, oversight and analysis."
+   },
+   {
+    "q": "How does encounter data affect payment?",
+    "a": "Diagnoses on accepted, eligible encounters feed the CMS-HCC (hierarchical condition category) risk model. Higher risk scores raise the monthly payment for that member in the following payment year."
+   },
+   {
+    "q": "What are the MAO-001, MAO-002 and MAO-004?",
+    "a": "MAO-001 lists duplicates; MAO-002 gives accepted or rejected status by encounter and line, with the ICN; MAO-004, monthly, lists diagnoses and whether each is eligible for risk adjustment."
+   },
+   {
+    "q": "What is a chart review record?",
+    "a": "A record based on medical record review that adds or deletes diagnoses. It is flagged with PWK*09*AA."
+   },
+   {
+    "q": "Linked vs unlinked chart review?",
+    "a": "A linked one references an accepted encounter's ICN (REF*F8) and can add or delete; an unlinked one stands alone and can only add."
+   },
+   {
+    "q": "What changed for unlinked chart reviews in 2027?",
+    "a": "For payment year 2027, CMS excludes diagnoses from unlinked chart reviews from risk score calculation, except for members who switched parent organizations."
+   },
+   {
+    "q": "What IDs make an encounter different from a provider claim?",
+    "a": "Receiver and payer are CMS (80882 for professional), the member ID is the MBI, and loop 2010BB carries the plan's contract number."
+   },
+   {
+    "q": "Where does the plan report what it paid?",
+    "a": "Loop 2320 AMT*D at the claim level and loop 2430 SVD, CAS and DTP*573 at the line level."
+   },
+   {
+    "q": "Why must plans delete unsupported diagnoses?",
+    "a": "Keeping diagnoses the record does not support leads to overpayment, recovery and penalties in audits such as RADV (risk adjustment data validation)."
+   },
+   {
+    "q": "How would you test an encounter pipeline?",
+    "a": "Map paid, denied, adjusted and capitated claims; test contract ID, MBI, duplicates, replacements and voids, linked and unlinked chart reviews, and reconcile 999, 277CA, MAO-002 and MAO-004 back to source claims."
+   }
+  ]
+ },
+ {
+  "ch": "19",
+  "title": "Medicaid Encounters and the State's Report to Washington",
+  "summary": null,
+  "sources": {
+   "chapter": "ch19-medicaid-encounters-tmsis-v0.6.html",
+   "extras": "ch19-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Hill Country asks why it must send a claim for Maya when it will not be paid. What do you tell them?",
+    "a": "The plan must report every service to the state, by federal rule and by contract, and the state uses those records for rates and quality measures, including checkups. Many contracts also tie incentives to encounter data."
+   },
+   {
+    "track": "A",
+    "q": "A plan's dental vendor sent no encounters for three months. Who is responsible to the state?",
+    "a": "The plan. Federal rules make the plan responsible for encounter data on all services, including those its subcontractors provide."
+   },
+   {
+    "track": "A",
+    "q": "Why would a state care about the allowed amount on a $0 encounter?",
+    "a": "Rate setting uses the value of services, not just cash paid. Without allowed amounts, capitated services look free and next year's rates come out too low."
+   },
+   {
+    "track": "A",
+    "q": "Does Jane's commercial plan send anything to a state Medicaid agency?",
+    "a": "No. Encounter reporting applies to Medicaid managed care (and, separately, Medicare Advantage). Jane's employer plan reports to neither."
+   },
+   {
+    "track": "B",
+    "q": "A capitated encounter shows AMT*D*0 and CAS*CO*24*210 but no HCP segment. What will the state likely say?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "What does CN1*05 tell the state?",
+    "a": "The service was capitated: the provider is paid per member, not per claim."
+   },
+   {
+    "track": "B",
+    "q": "The state rejects an encounter because the member ID is not found. Maya's plan card shows a different number. What was sent?",
+    "a": "The plan's own card number instead of the state Medicaid ID in 2010BA NM109."
+   },
+   {
+    "track": "B",
+    "q": "The plan sends a corrected encounter as a new original. What happens if the first encounter was accepted? And if it was rejected?",
+    "a": "If the first encounter was accepted, the state sees a duplicate, or two versions of the same service. If it was rejected, a new original is usually right under the state's rules. Corrections should use frequency 7 with the state's original encounter number, as the companion guide requires (Chapter 17)."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is Medicaid encounter data?",
+    "a": "The managed care plan's record of each service its members received, sent to the state. States use it for rates, quality, oversight and federal reporting."
+   },
+   {
+    "q": "What do federal rules require of plans?",
+    "a": "Under 42 CFR 438.242, plans must collect encounter data identifying the provider, and submit it to the state at the frequency and detail CMS and the state set, with allowed and paid amounts, in X12 837, NCPDP and 835 formats as appropriate."
+   },
+   {
+    "q": "What is T-MSIS?",
+    "a": "The Transformed Medicaid Statistical Information System: each state's monthly submission to CMS of eligibility, provider, plan, third party liability, claims and encounter data."
+   },
+   {
+    "q": "How do you report a capitated service?",
+    "a": "As an encounter with CN1*05, the billed amount, $0 paid with CARC 24, and an allowed amount (often HCP02) per the state guide."
+   },
+   {
+    "q": "Why do allowed amounts matter on $0 encounters?",
+    "a": "Rate setting and cost analysis use the value of services. Without it, capitated care looks free and rates come out too low."
+   },
+   {
+    "q": "Who is responsible for subcontractor encounters?",
+    "a": "The plan. It must collect encounters from vendors such as dental or behavioral health and submit them."
+   },
+   {
+    "q": "What can happen to a state with poor encounter data?",
+    "a": "CMS can defer or disallow federal matching funds when data is late, incomplete or inaccurate, under 42 CFR 438.818."
+   },
+   {
+    "q": "How does Medicaid encounter work differ from Medicare Advantage?",
+    "a": "The plan reports to a state, under state guides and deadlines, and the state reports to CMS through T-MSIS; Medicare Advantage plans report straight to CMS's encounter system and payment depends on risk scores."
+   },
+   {
+    "q": "How do states measure completeness?",
+    "a": "By comparing encounters to expected volumes and to the plan's financial reports, and through independent audits and validation reviews."
+   },
+   {
+    "q": "How would you test a Medicaid encounter pipeline?",
+    "a": "Capitated, fee-for-service, denied, vendor and pharmacy encounters; IDs and amounts; replacements and voids; and reconciliation of state responses back to source claims."
+   }
+  ]
+ },
+ {
+  "ch": "20",
+  "title": "The Interoperability Picture: Files, APIs and What Comes Next",
+  "summary": null,
+  "sources": {
+   "chapter": "ch20-interoperability-v0.7.html",
+   "extras": "ch20-online-extras-v0.1.html"
+  },
+  "practice": [
+   {
+    "track": "A",
+    "q": "Is Jane's employer plan required to offer the Patient Access API?",
+    "a": "No. CMS-0057-F covers Medicare Advantage, Medicaid and CHIP programs and plans, and exchange plans. Employer plans are not covered; Lone Peak offers it by choice."
+   },
+   {
+    "track": "A",
+    "q": "Will FHIR replace the 837 and 835 soon?",
+    "a": "Not on any announced timeline. HIPAA still requires X12 for claims and payments. APIs are growing around X12, mainly for access and prior authorization."
+   },
+   {
+    "track": "A",
+    "q": "What does the Prior Authorization API let a provider do that a phone call does not?",
+    "a": "Find out whether approval is needed and what documentation is required, submit from the EHR, and track the decision, with deadlines and specific denial reasons for impacted payers."
+   },
+   {
+    "track": "A",
+    "q": "A member's new Medicare Advantage plan wants her history from her old plan. Which API, and what does the member need to do?",
+    "a": "The Payer-to-Payer API. The member must give permission (opt in) for the new plan to request the data."
+   },
+   {
+    "track": "B",
+    "q": "Which FHIR resource carries the facts of an 835 claim payment for a member app?",
+    "a": "ExplanationOfBenefit."
+   },
+   {
+    "track": "B",
+    "q": "A provider uses a FHIR prior authorization process and never sends a 278. Is that a HIPAA violation?",
+    "held": true
+   },
+   {
+    "track": "B",
+    "q": "Jane's app shows paid $89.92 for the April 16 claim, but the remittance shows deposit $64.92. What explains it?",
+    "a": "The $25 provider-level adjustment (PLB) in the 835 reduced the deposit, not the claim payment (Chapter 16). The claim paid $89.92; the provider's deposit is a different fact."
+   },
+   {
+    "track": "B",
+    "q": "Which attachment transactions did CMS-0053-F adopt, and in which X12 version?",
+    "a": "X12 277 to request and 275 to send attachments, version 006020, with C-CDA documents."
+   }
+  ],
+  "interview": [
+   {
+    "q": "What is FHIR, and how does it differ from X12?",
+    "a": "HL7 FHIR is an API standard made of small resources exchanged on demand, usually as JSON. X12 exchanges complete transaction files between business partners and is the HIPAA standard for claims and payments."
+   },
+   {
+    "q": "What does CMS-0057-F require?",
+    "a": "From impacted payers: prior authorization decision timeframes, denial reasons and public metrics from 2026, and Patient Access (expanded), Provider Access, Payer-to-Payer and Prior Authorization APIs from January 1, 2027."
+   },
+   {
+    "q": "Which payers does CMS-0057-F cover?",
+    "a": "Medicare Advantage organizations, Medicaid and CHIP fee-for-service programs and managed care plans, and qualified health plan issuers on the federally facilitated exchanges. Not employer group plans."
+   },
+   {
+    "q": "What are CRD, DTR and PAS?",
+    "a": "Da Vinci implementation guides: Coverage Requirements Discovery tells a provider whether approval is needed; Documentation Templates and Rules gathers what must be documented; Prior Authorization Support submits the request and returns the decision."
+   },
+   {
+    "q": "Is the X12 278 still required?",
+    "a": "HIPAA names the 278, but HHS announced enforcement discretion in 2024 for covered entities that use a FHIR prior authorization process instead."
+   },
+   {
+    "q": "Which FHIR resource carries claim payment details for members?",
+    "a": "ExplanationOfBenefit, typically profiled by the CARIN Blue Button guide."
+   },
+   {
+    "q": "What is the attachments rule?",
+    "a": "CMS-0053-F adopted X12 275 and 277, version 006020, with C-CDA documents, for claim-related attachments; compliance May 26, 2028."
+   },
+   {
+    "q": "What is TEFCA?",
+    "a": "The Trusted Exchange Framework and Common Agreement, a national framework that lets health information networks exchange records under common rules."
+   },
+   {
+    "q": "How would you test a Patient Access API?",
+    "a": "Compare resources to the claim record, 835 and EOB; test dependents and consent, timeliness after adjudication, denial reasons and prior authorization data."
+   },
+   {
+    "q": "What skills should an EDI analyst add?",
+    "a": "Reading FHIR resources and guides, OAuth and consent concepts, API testing and monitoring, and reconciling API data with X12 and core systems."
+   }
+  ]
+ }
+]
