@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
       - name: Check build output
         run: node scripts/check-dist.mjs
+        env:
+          BANNED_TERMS: ${{ vars.BANNED_TERMS }}
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

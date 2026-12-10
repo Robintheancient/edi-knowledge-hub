@@ -14,8 +14,12 @@ const files = [];
 
 const banned = [
   /\[VERIFY/i, /\[CASE FILE/i, /Draft notes/i, /remove before publication/i,
-  /Mohan/i, // the pen name is used publicly; the real name stays out until he decides
 ];
+// Extra private terms come from the BANNED_TERMS repository variable
+// (comma-separated), so they never appear in this public repo.
+for (const t of (process.env.BANNED_TERMS ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+  banned.push(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+}
 const errors = [];
 for (const f of files) {
   const html = readFileSync(f, 'utf8');
