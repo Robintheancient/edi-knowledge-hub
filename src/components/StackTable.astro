@@ -1,0 +1,10 @@
+---
+// Table that becomes labelled cards on phones.
+interface Props { head: string[]; rows: string[][]; caption?: string }
+const { head, rows, caption } = Astro.props;
+---
+<div class="table-wrap"><table class="stack">
+  {caption && <caption class="sr-only">{caption}</caption>}
+  <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>{rows.map((r) => <tr>{r.map((c, i) => <td data-label={head[i]}>{c}</td>)}</tr>)}</tbody>
+</table></div>

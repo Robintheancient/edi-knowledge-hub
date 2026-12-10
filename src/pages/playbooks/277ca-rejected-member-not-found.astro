@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlaybookHead from '../../components/PlaybookHead.astro';
+import Triage from '../../components/Triage.astro';
+import StackTable from '../../components/StackTable.astro';
+import Term from '../../components/Term.astro';
+import { SITE } from '../../config';
+import { u } from '../../lib/url';
+import { jane } from '../../data/jane';
+
+const title = '277CA rejected: member not found';
+const path = '/playbooks/277ca-rejected-member-not-found/';
+const ld = [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, author: { '@type': 'Person', name: SITE.author }, dateModified: SITE.lastReviewed, about: 'Claim acknowledgment troubleshooting' }];
+const steps = [
+  { q: 'Did the clearinghouse accept the file?', evidence: 'the clearinghouse\'s own report.', no: 'fix the clearinghouse edit and resend.', unknown: 'check the clearinghouse portal or report mailbox for that file.' },
+  { q: 'Did every expected reply arrive?', evidence: 'the 999 and the 277CA (and a TA1, if one was requested).', no: 'trace the route and when each reply was due. A missing reply proves neither success nor failure, so do not resend yet.', unknown: 'list which replies the trading partner says it sends, and on what timetable.' },
+  { q: 'Was the transaction set accepted on the 999?', evidence: 'the 999 for that file.', no: 'repair only the sets that failed, following the partner\'s instructions.', unknown: 'match the 999 to the file by its control numbers.' },
+  { q: 'Is this claim accepted on the 277CA, not rejected?', evidence: 'the 277CA line for this claim, with its reason.', no: 'read the reason, fix the cause, and send a new claim.', stop: 'Member not found stops here.', unknown: 'find this claim on the 277CA by your own claim number.' },
+  { q: 'Was it accepted into adjudication, not just received?', evidence: 'the 277CA wording: received is not the same as accepted.', no: 'record the receipt, keep the claim open and wait. Do not send a duplicate.', unknown: 'ask the payer or clearinghouse for the current claim status.' },
+  { q: 'Did you record the acceptance?', evidence: 'acceptance date, trace and any payer claim number.', no: 'record them now; payment is still open.', unknown: 'check your billing system\'s claim history.' },
+];
+---
+<Base title={title} description="A claim came back rejected on the 277CA because the payer couldn't find the member. Why it's a rejection, not a denial, and what to check before you resend." crumbs={[{ name: 'Playbooks', path: '/playbooks/' }, { name: title, path }]} jsonLd={ld} ogType="article">
+  <article class="page">
+    <PlaybookHead title={title} area="Claims front door" chapter="Chapters 5 and 11">
+      <p class="lede"><b>A "member not found" on the <Term slug="277ca" /> is a <Term slug="rejection">rejection</Term>: the claim was returned before any review.</b> There is no decision to appeal. Find out exactly what the payer could not match, fix it at the source, and send a new claim, only for the claims that failed.</p>
+    </PlaybookHead>
+
+    <h2>The symptom</h2>
+    <p>The provider's billing system shows a claim as rejected. The claim acknowledgment from the payer says it could not identify the patient as a member. The <Term slug="999" /> for the same file may have said accepted.</p>
+
+    <h2>What each reply proves</h2>
+    <StackTable caption="What each reply proves" head={['Reply', 'What it proves', 'What it does not prove']} rows={[
+      ['999 accepted', 'The transaction set passed format checks', 'That any claim inside was accepted'],
+      ['277CA: received', 'The payer has the claim', 'That it will be reviewed'],
+      ['277CA: accepted', 'The claim entered adjudication', 'That it will be paid'],
+      ['277CA: rejected', 'The claim was returned before review', 'Anything about coverage or payment'],
+    ]} />
+
+    <h2>Walk down until the first "no"</h2>
+    <Triage steps={steps} allYes="If every answer is yes, the claim is in adjudication: track it to a decision with claim status (276/277)." />
+
+    <h2>The usual causes of "member not found"</h2>
+    <StackTable caption="Causes" head={['Cause', 'What you see', 'Usual fix']} rows={[
+      ['ID keyed wrong at registration', 'The claim ID differs from the card by a digit or a prefix', 'Correct the ID from the card; fix front-desk capture'],
+      ['A dependent sent as the subscriber', 'The child\'s name with the parent\'s ID', 'Send the subscriber and the patient correctly'],
+      ['Old card or old plan', 'An ID from last year or a previous payer', 'Run an eligibility check; update the registration'],
+      ['Name or birth date mismatch', 'Spelling, hyphenated names, swapped day and month', 'Match the card and the payer\'s record exactly'],
+      ['Member not loaded yet', 'Eligibility also says not found', 'See the enrollment playbook; the plan may not have posted coverage'],
+    ]} />
+
+    <h2>Jane's claim</h2>
+    <p>On March 5, Capitol Imaging's claim for Jane Rivera's knee MRI carried member ID <code>{jane.wrongId}</code>, with one zero missing. Her card says <code>{jane.rightId}</code>. Lone Peak could not find the member and rejected the claim on the 277CA, so it never got a payer claim number. Dana corrected the ID and sent a new claim on March 9, which was accepted. Because it was a rejection, there was nothing to appeal, and the filing deadline kept running the whole time.</p>
+
+    <h2>Prevent it next time</h2>
+    <ul>
+      <li>Work 277CA rejections every day. Reading only the 999 is the most common reason an "accepted" claim never pays.</li>
+      <li>Count rejections by reason. The same reason every day points to a registration problem, not a billing one.</li>
+      <li>Resend only the rejected claims, never the whole file, to avoid duplicates.</li>
+    </ul>
+
+    <div class="notice">Rejection wording and routes vary by payer and clearinghouse; check the companion guide. Related: <a href={u('/playbooks/999-accepted-member-not-loaded/')}>999 accepted, member not loaded</a> · <a href={u('/book/prologue/')}>Prologue</a></div>
+  </article>
+</Base>

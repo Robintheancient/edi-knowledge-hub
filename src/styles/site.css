@@ -164,3 +164,60 @@ details.answer summary { cursor: pointer; font: 700 15px var(--font-head); color
   .site-header, .site-footer, .draft-ribbon, .skip-link { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---------- Batch B ---------- */
+.card .card-title { margin: 6px 0 6px; font-size: 19px; }
+
+/* Tap-to-open terms (HTML popover, no script) */
+button.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted var(--a); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+button.term:hover { color: var(--a); }
+.term-pop { max-width: min(420px, 90vw); border: 1px solid var(--line); border-top: 5px solid var(--a); border-radius: 10px; padding: 14px 16px; font: 15.5px/1.5 var(--font-body); color: var(--ink); box-shadow: 0 16px 40px rgba(12, 27, 42, .25); }
+.term-pop::backdrop { background: rgba(12, 27, 42, .25); }
+.term-pop b { display: block; font-family: var(--font-head); margin-bottom: 4px; }
+.term-pop .term-def { display: block; margin-bottom: 8px; }
+
+/* Glossary */
+dl.glossary > div { border-bottom: 1px solid var(--line); padding: 12px 0; scroll-margin-top: 16px; }
+dl.glossary dt { font: 700 18px var(--font-head); }
+dl.glossary .full { font-weight: 500; color: var(--soft); }
+dl.glossary dd { margin: 4px 0 0; }
+dl.glossary > div:target { background: #f0fdfa; }
+
+/* Interactive timeline */
+.timeline { display: grid; gap: 8px; margin: 12px 0 20px; }
+details.tl { border: 1px solid var(--line); border-left: 6px solid var(--soft); border-radius: 10px; background: var(--paper); }
+details.tl.ok { border-left-color: var(--ok); } details.tl.bad { border-left-color: var(--bad); }
+details.tl summary { cursor: pointer; display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: center; padding: 10px 14px; min-height: 44px; list-style: none; }
+details.tl summary::-webkit-details-marker { display: none; }
+details.tl summary::after { content: none; }
+.tl-date { font: 700 14px var(--font-mono); color: var(--soft); }
+.tl-label { font-weight: 600; }
+details.tl.bad .tl-label::before { content: "✕ "; color: var(--bad); }
+details.tl.ok .tl-label::before { content: "✓ "; color: var(--ok); }
+details.tl[open] summary { border-bottom: 1px solid var(--line); }
+details.tl dl { margin: 0; padding: 10px 14px 12px; display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 15.5px; }
+details.tl dt { font: 700 13px var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); padding-top: 2px; }
+details.tl dd { margin: 0; }
+@media (max-width: 600px) { details.tl dl { grid-template-columns: 1fr; } details.tl dd { margin-bottom: 6px; } }
+
+/* 30-second demo */
+.demo { border: 2px solid var(--navy); border-radius: 12px; padding: 16px 18px; margin: 12px 0 24px; }
+.demo-q { margin: 0 0 10px; }
+details.opt { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; }
+details.opt summary { cursor: pointer; padding: 11px 14px; min-height: 44px; font-weight: 600; }
+details.opt p { margin: 0; padding: 0 14px 12px; }
+details.opt[open] { border-color: var(--bad); background: #fef2f2; }
+details.opt.best[open] { border-color: var(--ok); background: #f0fdf4; }
+
+/* Companion template */
+.comp-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0 16px; font: 600 14.5px var(--font-head); }
+.comp-tools fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.comp-tools legend { float: left; margin-right: 8px; color: var(--soft); }
+.comp-tools label { border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; display: inline-flex; align-items: center; cursor: pointer; }
+.comp-tools input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.comp-tools input:checked + label { border-color: var(--navy); background: var(--navy); color: #fff; }
+.comp-tools input:focus-visible + label { outline: 3px solid var(--b); outline-offset: 2px; }
+.comp-tools button { font: inherit; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.practice:has(#f-a:checked) .qa[data-track="B"], .practice:has(#f-b:checked) .qa[data-track="A"] { display: none; }
+.comp-summary { border-left: 5px solid var(--a); background: #f0fdfa; padding: 12px 16px; border-radius: 0 8px 8px 0; }
+@media print { .comp-tools { display: none; } }

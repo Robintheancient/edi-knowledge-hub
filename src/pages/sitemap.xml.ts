@@ -1,8 +1,12 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../config';
 
-// Hand-listed for Phase 0. Swap for @astrojs/sitemap when the page count grows.
-const pages = ['/', '/book/', '/book/prologue/', '/playbooks/', '/playbooks/999-accepted-member-not-loaded/', '/b/', '/b/1/06/', '/about/', '/privacy/', '/terms/'];
+// Every .astro page except 404 becomes a sitemap entry automatically.
+const files = Object.keys(import.meta.glob('./**/*.astro'));
+const pages = files
+  .filter((f) => !f.endsWith('404.astro'))
+  .map((f) => f.replace(/^\./, '').replace(/\.astro$/, '').replace(/\/index$/, '/').replace(/([^/])$/, '$1/'))
+  .sort();
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');

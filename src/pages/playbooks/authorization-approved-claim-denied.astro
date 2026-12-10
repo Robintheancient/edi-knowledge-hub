@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlaybookHead from '../../components/PlaybookHead.astro';
+import Triage from '../../components/Triage.astro';
+import StackTable from '../../components/StackTable.astro';
+import Term from '../../components/Term.astro';
+import { SITE } from '../../config';
+import { u } from '../../lib/url';
+import { jane } from '../../data/jane';
+
+const title = 'Authorization approved, but the claim denied';
+const path = '/playbooks/authorization-approved-claim-denied/';
+const ld = [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, author: { '@type': 'Person', name: SITE.author }, dateModified: SITE.lastReviewed, about: 'Prior authorization troubleshooting' }];
+const steps = [
+  { q: 'Was a request sent?', evidence: 'the office log, the 278, or the portal case.', no: 'the office requests now; ask whether a retroactive review is allowed.', unknown: 'search the payer portal by member and date.' },
+  { q: 'Did a decision come back?', evidence: 'the 278 response or the portal decision. A 999 only shows the file was readable.', no: 'utilization management intake finishes the request.', unknown: 'ask the payer for the case status.' },
+  { q: 'Was it approved in full?', evidence: 'the decision: approved, approved in part, pended or denied.', no: 'for a partial approval, check what was approved; for a denial, appeal.', unknown: 'read the decision letter or portal notes.' },
+  { q: 'Same member and service?', evidence: 'member ID, service and units on the approval and the claim.', no: 'ask the payer to change the approval.', unknown: 'compare the two records field by field.' },
+  { q: 'Same servicing provider?', evidence: 'the provider named on the approval against the provider that billed.', no: 'update the approval, then ask for reprocessing or appeal.', stop: 'Jane\'s claim stopped here.', unknown: 'read the approval letter, not just the number.' },
+  { q: 'Service inside the approved dates?', evidence: 'the approval\'s date window against the date of service.', no: 'ask for an extension or a new approval.', unknown: 'check the approval letter\'s valid dates.' },
+  { q: 'Did the claim carry the approval number?', evidence: 'the claim, as sent.', no: 'some payers search by member, service and dates; others ask for a corrected claim. Check the claim\'s status before sending anything again.', unknown: 'ask the payer how it matches approvals to claims.' },
+];
+---
+<Base title={title} description="The service was approved, yet the claim denied. Why an approval is not a promise to pay, and the field-by-field checks that find the mismatch." crumbs={[{ name: 'Playbooks', path: '/playbooks/' }, { name: title, path }]} jsonLd={ld} ogType="article">
+  <article class="page">
+    <PlaybookHead title={title} area="Prior authorization (278)" chapter="Chapters 8, 12 and 17">
+      <p class="lede"><b>A <Term slug="prior-authorization">prior authorization</Term> approves a specific service, for a specific member, from a specific provider, within specific dates.</b> If the claim differs in any of those, the approval may not apply, and the claim can deny even though "it was approved."</p>
+    </PlaybookHead>
+
+    <h2>The symptom</h2>
+    <p>The office has an approval number. The claim is accepted, reviewed and <Term slug="denial">denied</Term>, and the remittance's reason points to authorization.</p>
+
+    <h2>Compare field by field</h2>
+    <StackTable caption="Approval versus claim" head={['Field', 'On the approval', 'On the claim']} rows={[
+      ['Member', 'Who was approved', 'Who received the service'],
+      ['Service and units', 'What was approved, and how many', 'What was billed'],
+      ['Servicing provider', 'Who was approved to perform it', 'Who billed for it'],
+      ['Dates', 'The approval\'s valid window', 'The date of service'],
+      ['Approval number', 'The number issued', 'Carried on the claim, or not'],
+    ]} />
+
+    <h2>Walk down until the first "no"</h2>
+    <Triage steps={steps} allYes="If every answer is yes, ask the payer to review how it matched the approval to the claim." />
+
+    <h2>Jane's claim</h2>
+    <p>On February 25, Lone Peak approved Jane's knee MRI (approval {jane.approval}) for Bluebonnet Orthopedics, where her surgeon planned the scan. On February 26 Jane booked the scan at Capitol Imaging instead, and nobody asked Lone Peak to move the approval. Capitol's claim was denied on March 23, because at Lone Peak an approval covers only the provider named on it. Capitol appealed on April 2 with three documents: the approval letter, the surgeon's order and its own scheduling note. On April 16 the appeal was overturned, the approval was updated to Capitol, and the claim was reprocessed and paid on April 23.</p>
+
+    <h2>Prevent it next time</h2>
+    <ul>
+      <li>When a service moves to another provider, update the approval before the service, not after the denial.</li>
+      <li>Put the approval number on the claim.</li>
+      <li>Read a denial's reason before choosing a route: a decision problem needs an appeal, not a corrected claim.</li>
+    </ul>
+
+    <div class="notice">"An approval covers only the provider named on it" is the fictional Lone Peak's rule. Real plans differ; check the plan's authorization policy. Related: <a href={u('/playbooks/active-271-claim-denied/')}>eligibility said active, but the claim denied</a></div>
+  </article>
+</Base>
