@@ -15,43 +15,45 @@ const ld = [{
   <article class="page">
     <div class="kicker">Playbook · Enrollment (834)</div>
     <h1>999 accepted, but the member never loaded</h1>
-    <p class="lede"><b>The 999 says the file was readable and followed the format rules. It does not say any member was added.</b> When an enrollment file is "accepted" and the member is still missing, the problem is almost always after the front door, in the payer's own load.</p>
+    <p class="lede"><b>The 999 says the transaction passed format checks. It does not say any member was added.</b> Start with the payer's enrollment load and exception reports. If the member posted successfully, verify the coverage details, file sequence, source election and the eligibility response a provider receives.</p>
     <p class="meta">Last reviewed {SITE.lastReviewed} · Based on Chapter 6 of the book · All names and data are fictional.</p>
 
     <h2>The symptom</h2>
     <p>An employer (the plan sponsor) sends the health plan an enrollment file, the 834 Benefit Enrollment and Maintenance transaction. The plan sends back a 999, the implementation acknowledgment, marked accepted. Days later a provider's eligibility check says the member is not covered, or a claim is rejected because the member can't be found.</p>
 
     <h2>Why "accepted" is not "loaded"</h2>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="stack">
       <thead><tr><th scope="col">What you have</th><th scope="col">What it proves</th><th scope="col">What it does not prove</th></tr></thead>
       <tbody>
-        <tr><td>Delivery log or TA1 (interchange acknowledgment)</td><td>The file arrived and its outer envelope could be read</td><td>Anything about the transactions inside</td></tr>
-        <tr><td>999 accepted</td><td>The transaction set passed syntax and implementation-guide checks</td><td>That any member was matched, mapped or posted</td></tr>
-        <tr><td>The payer's enrollment load or exception report</td><td>Which records posted and which were held, with a reason</td><td>That what posted is correct</td></tr>
-        <tr><td>A 271 eligibility response for the date of service</td><td>What a provider will see</td><td>Why it looks that way</td></tr>
+        <tr><td data-label="What you have">Delivery or transport log</td><td data-label="What it proves">The file reached the receiver's system</td><td data-label="What it does not prove">That the envelope could be read, or anything about the transactions inside</td></tr>
+        <tr><td data-label="What you have">TA1 (interchange acknowledgment), when one is returned</td><td data-label="What it proves">Whether the outer envelope was accepted or had errors</td><td data-label="What it does not prove">Anything about the transactions inside</td></tr>
+        <tr><td data-label="What you have">999 accepted</td><td data-label="What it proves">The transaction set passed syntax and implementation-guide checks</td><td data-label="What it does not prove">That any member was matched, mapped or posted</td></tr>
+        <tr><td data-label="What you have">The payer's enrollment load or exception report</td><td data-label="What it proves">Which records posted and which were held, with a reason</td><td data-label="What it does not prove">That what posted is correct</td></tr>
+        <tr><td data-label="What you have">A 271 eligibility response for the date of service</td><td data-label="What it proves">What a provider will see</td><td data-label="What it does not prove">Why it looks that way</td></tr>
       </tbody>
     </table></div>
     <p>Enrollment has no claim-level acknowledgment like the 277CA used for claims. Load errors usually come back as the payer's own reports or a call from enrollment operations, so the evidence you need lives inside the payer.</p>
 
     <h2>Walk down until the first "no"</h2>
+    <p>A yes moves you to the next check. A no tells you who acts. If you don't know, the "If unknown" line says where to look.</p>
     <ol class="triage">
-      <li><b class="q">Did the file arrive?</b><span class="ev">Evidence: delivery logs, TA1.</span><span class="who">If no: trading-partner support; the sender resends.</span></li>
-      <li><b class="q">Was the transaction accepted?</b><span class="ev">Evidence: the 999.</span><span class="who">If no: the EDI team reads the errors; the sender corrects and resends.</span></li>
-      <li class="stop"><b class="q">Did the member load?</b><span class="ev">Evidence: the payer's enrollment exception or load report.</span><span class="who">If no: enrollment operations works the exception. <b>This is where most "999 accepted" cases stop.</b></span></li>
-      <li><b class="q">Did it load correctly?</b><span class="ev">Evidence: the member's record compared with what the file sent (relationship, plan, dates).</span><span class="who">If no: enrollment or configuration fixes the record and reprocesses.</span></li>
-      <li><b class="q">Was it the right file, in the right order?</b><span class="ev">Evidence: change file or full file, sequence, and whether a later file overrode this one.</span><span class="who">If no: confirm scope with the sponsor, reconcile, then replay.</span></li>
-      <li><b class="q">Is the source data right?</b><span class="ev">Evidence: the sponsor's own record of the election.</span><span class="who">If no: the sponsor corrects it and sends a change.</span></li>
+      <li><b class="q">Did the file arrive?</b><span class="ev">Evidence: delivery logs, TA1.</span><span class="who">If no: trading-partner support; the sender resends.</span><span class="unk">If unknown: check the transport logs for that file name and date with the trading partner.</span></li>
+      <li><b class="q">Was the transaction accepted?</b><span class="ev">Evidence: the 999.</span><span class="who">If no: the EDI team reads the errors; the sender corrects and resends.</span><span class="unk">If unknown: find the 999 whose control numbers match the file.</span></li>
+      <li class="stop"><b class="q">Did the member load?</b><span class="ev">Evidence: the payer's enrollment exception or load report.</span><span class="who">If no: enrollment operations works the exception. <b>In Jane's case, this is where processing stopped.</b></span><span class="unk">If unknown: pull the load or exception report for that file date.</span></li>
+      <li><b class="q">Did it load correctly?</b><span class="ev">Evidence: the member's record compared with what the file sent (relationship, plan, dates).</span><span class="who">If no: enrollment or configuration fixes the record and reprocesses.</span><span class="unk">If unknown: compare the source election with the posted record.</span></li>
+      <li><b class="q">Was it the right file, in the right order?</b><span class="ev">Evidence: change file or full file, sequence, and whether a later file overrode this one.</span><span class="who">If no: confirm scope with the sponsor, reconcile, then replay.</span><span class="unk">If unknown: list the files received for that group, in order, with each one's mode.</span></li>
+      <li><b class="q">Is the source data right?</b><span class="ev">Evidence: the sponsor's own record of the election.</span><span class="who">If no: the sponsor corrects it and sends a change.</span><span class="unk">If unknown: ask the sponsor for the election record from its benefits system.</span></li>
     </ol>
     <p>If every answer is yes, check the eligibility feed and the 271 the provider received.</p>
 
     <h2>The usual causes at step 3</h2>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="stack">
       <thead><tr><th scope="col">Cause</th><th scope="col">What you see</th><th scope="col">Usual fix</th></tr></thead>
       <tbody>
-        <tr><td>Plan, group or subgroup not set up for the effective year</td><td>Record held: plan option not found for that group</td><td>Confirm the election with the sponsor, fix the mapping, reprocess</td></tr>
-        <tr><td>Dependent can't be matched to a subscriber</td><td>Orphan dependent held</td><td>Match on subscriber ID plus name and birth date; ask the sponsor</td></tr>
-        <tr><td>A change arrived before the add</td><td>Change held for an unknown member</td><td>Process in sequence; retry the held change after the add</td></tr>
-        <tr><td>Possible duplicate person</td><td>Held for identity review</td><td>Investigate before any merge; check claims and accumulators</td></tr>
+        <tr><td data-label="Cause">Plan, group or subgroup not set up for the effective year</td><td data-label="What you see">Record held: plan option not found for that group</td><td data-label="Usual fix">Confirm the election with the sponsor, fix the mapping, reprocess</td></tr>
+        <tr><td data-label="Cause">Dependent can't be matched to a subscriber</td><td data-label="What you see">Orphan dependent held</td><td data-label="Usual fix">Match on subscriber ID plus name and birth date; ask the sponsor</td></tr>
+        <tr><td data-label="Cause">A change arrived before the add</td><td data-label="What you see">Change held for an unknown member</td><td data-label="Usual fix">Process in sequence; retry the held change after the add</td></tr>
+        <tr><td data-label="Cause">Possible duplicate person</td><td data-label="What you see">Held for identity review</td><td data-label="Usual fix">Investigate before any merge; check claims and accumulators</td></tr>
       </tbody>
     </table></div>
 

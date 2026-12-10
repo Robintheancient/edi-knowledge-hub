@@ -21,17 +21,35 @@ const parts = [
 ---
 <Base title="The book" description={`${SITE.bookTitle}: ${SITE.bookSubtitle}. Contents, a free sample chapter and online companions.`} crumbs={[{ name: 'Book', path: '/book/' }]} jsonLd={ld} ogType="book">
   <div class="page">
-    <div class="kicker">The book · in progress</div>
-    <h1>{SITE.bookTitle}</h1>
-    <p class="lede"><b>{SITE.bookSubtitle}.</b> Each chapter explains the healthcare process in plain English first, then the X12 transaction behind it, following one family's claims from inside a health plan.</p>
-    <p class="meta">By {SITE.author} · Publication planned for 2027 · Cover is not final.</p>
-    <div class="notice"><b>Online companions for every chapter.</b> Practice answer keys and interview questions live on this site, linked by a QR code in each chapter. The paperback prints in black and white; colour versions of the figures will be added online as chapters are finalized.</div>
-    <a class="btn primary" href={u('/book/prologue/')} style="color:#0c1b2a">Read the Prologue free</a>
+    <div class="book-hero">
+      <div>
+        <div class="kicker">The book · in progress</div>
+        <h1>{SITE.bookTitle}</h1>
+        <p class="lede"><b>{SITE.bookSubtitle}.</b> Follow the Rivera family from enrollment through a claim, an appeal and payment. Each chapter explains the business decision in plain English, then shows how to trace it through the EDI transactions and the payer's own records.</p>
+        <p class="meta">By {SITE.author} · Publication planned for 2027</p>
+        <a class="btn primary light" href={u('/book/prologue/')}>Read free sample</a>
+        <a class="btn outline" href={u('/b/')}>Explore companions</a>
+      </div>
+      <figure>
+        <img src={u('/cover-provisional.webp')} width="720" height="571" alt={`Provisional cover of ${SITE.bookTitle}: two tracks, Operations and X12 transactions, run from enrollment to payment.`} loading="eager" decoding="async" />
+        <figcaption>Provisional cover. Final design may change.</figcaption>
+      </figure>
+    </div>
+
+    <h2>What you will be able to do</h2>
+    <ul>
+      <li>Follow enrollment, eligibility, prior authorization, claims adjudication and payment, and see who makes each decision.</li>
+      <li>Tell a rejection from a denial, and know who acts next and with which number.</li>
+      <li>Read annotated 834, 270/271, 278, 837 and 835 examples, and use acknowledgments and payer records to find where processing stopped.</li>
+      <li>See where Medicare Advantage and Medicaid workflows differ, including encounter reporting.</li>
+    </ul>
+
+    <div class="notice"><b>Online companions for every chapter.</b> Practice answer keys and interview questions live in the <a href={u('/b/')}>chapter companions</a>, linked by a QR code in each chapter. The paperback prints in black and white; color versions of the figures will be added online as chapters are finalized.</div>
 
     <h2>Contents at a glance</h2>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="stack">
       <thead><tr><th scope="col">Part</th><th scope="col">Chapters</th><th scope="col">What it covers</th></tr></thead>
-      <tbody>{parts.map(([p, c, w]) => <tr><td>{p}</td><td>{c}</td><td>{w}</td></tr>)}</tbody>
+      <tbody>{parts.map(([p, c, w]) => <tr><td data-label="Part">{p}</td><td data-label="Chapters">{c}</td><td data-label="What it covers">{w}</td></tr>)}</tbody>
     </table></div>
 
     <h2>Who it is for</h2>
