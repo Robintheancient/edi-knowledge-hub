@@ -89,19 +89,29 @@ const csp = [
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href={u('/')}>{SITE.name.split(' ')[0]} <span>{SITE.name.split(' ').slice(1).join(' ')}</span></a>
-      <nav class="site-nav" aria-label="Main">
+      <div>
+        <a class="brand" href={u('/')}>{SITE.name.split(' ')[0]} <span>{SITE.name.split(' ').slice(1).join(' ')}</span></a>
+        {SITE.noindex && <a class="preview-badge" href={u('/about/#preview')} title="Preview site: content is in draft and may change before the book is published.">Preview</a>}
+      </div>
+      <nav class="site-nav wide" aria-label="Main">
         <ul>
           {nav.map((n) => (
             <li><a href={u(n.path)} aria-current={u(n.path) === active ? 'page' : undefined}>{n.name}</a></li>
           ))}
         </ul>
       </nav>
+      <nav class="site-nav mobile" aria-label="Main">
+        <details>
+          <summary>Menu</summary>
+          <ul>
+            {nav.map((n) => (
+              <li><a href={u(n.path)} aria-current={u(n.path) === active ? 'page' : undefined}>{n.name}</a></li>
+            ))}
+          </ul>
+        </details>
+      </nav>
     </div>
   </header>
-  {SITE.noindex && (
-    <div class="draft-ribbon" role="note">Preview site. Content is in draft and may change before the book is published.</div>
-  )}
   <main id="content">
     {crumbs.length > 0 && (
       <nav class="crumbs page wide" aria-label="Breadcrumb" style="padding-bottom:0">
