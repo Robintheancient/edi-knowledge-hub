@@ -9,7 +9,9 @@ import { SITE } from '../config';
     <p>The author, {SITE.author}, has spent more than twenty years in U.S. healthcare insurance technology, across national and regional payers, working on claims adjudication, enrollment and healthcare EDI.</p>
     <h2>How the content is made</h2>
     <p>Drafts are written with AI assistance. The author checks every technical statement, example and business rule, and cites primary sources (federal regulations, CMS guidance and published standards) wherever a rule is stated. Content is vendor-neutral: no proprietary payer systems, screens or data.</p>
-    <h2>Corrections</h2>
-    <p>Found an error? Corrections are welcome and will be dated on the page they affect. A contact form is coming soon.</p>
+    <h2>Corrections and contact</h2>
+    {SITE.contactEmail
+      ? <p>Found an error, or have a question about rights or permissions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Corrections are dated on the page they affect.</p>
+      : <p>Found an error, or have a question about rights or permissions? A contact address is coming soon. Corrections will be dated on the page they affect.</p>}
   </div>
 </Base>

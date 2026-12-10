@@ -14,6 +14,10 @@ import { SITE } from '../config';
     <p>This site is independent and is not affiliated with or endorsed by X12, CMS, any health plan, clearinghouse or software vendor. Product and organization names are trademarks of their respective owners and are used only to identify them. No X12 implementation guide text is reproduced here.</p>
     <h2>Copyright</h2>
     <p>© 2026 {SITE.author}. All rights reserved. You may link to any page. Please do not republish the content without permission.</p>
+    <h2>Contact</h2>
+    {SITE.contactEmail
+      ? <p>Questions about these terms, corrections or permissions: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+      : <p>A contact address for questions, corrections and permissions is coming soon.</p>}
     <h2>No warranty</h2>
     <p>Content is provided as is, without warranty of any kind. The author is not liable for decisions made from it.</p>
   </div>

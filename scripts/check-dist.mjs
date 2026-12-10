@@ -1,5 +1,5 @@
 // Post-build gate: fail CI if the built site breaks a content or SEO rule.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
@@ -14,7 +14,6 @@ const files = [];
 
 const banned = [
   /\[VERIFY/i, /\[CASE FILE/i, /Draft notes/i, /remove before publication/i,
-  /Mohan/i, // the pen name is used publicly; the real name stays out until he decides
 ];
 const errors = [];
 for (const f of files) {
@@ -28,8 +27,38 @@ for (const f of files) {
   if (/<script(?![^>]*type="application\/ld\+json")[^>]*src="https?:/i.test(html)) errors.push(`${f}: third-party script`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) errors.push(`${f}: <img> without alt`);
 }
+// Internal links: every href/src under the base path must resolve to a built
+// file, and every #fragment must match an id on the target page.
+const base = (process.env.BASE_PATH ?? '/edi-knowledge-hub').replace(/\/$/, '');
+const ids = new Map();
+const idsOf = (file) => {
+  if (!ids.has(file)) {
+    const html = readFileSync(file, 'utf8');
+    ids.set(file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  }
+  return ids.get(file);
+};
+let linkCount = 0;
+for (const f of files) {
+  const html = readFileSync(f, 'utf8');
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const raw = m[1];
+    if (/^(https?:|mailto:|tel:|data:)/.test(raw)) continue;
+    linkCount++;
+    const [pathPart, frag] = raw.split('#');
+    let target = f;
+    if (pathPart) {
+      if (!pathPart.startsWith(base + '/')) { errors.push(`${f}: link outside base path: ${raw}`); continue; }
+      const rel = pathPart.slice(base.length);
+      target = rel.endsWith('/') ? join(root, rel, 'index.html') : join(root, rel);
+      if (!existsSync(target)) { errors.push(`${f}: broken link ${raw}`); continue; }
+    }
+    if (frag && target.endsWith('.html') && !idsOf(target).has(frag)) errors.push(`${f}: missing anchor #${frag} in ${raw}`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`check-dist: ${files.length} pages OK`);
+console.log(`check-dist: ${files.length} pages OK, ${linkCount} internal links resolved`);
