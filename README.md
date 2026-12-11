@@ -16,7 +16,7 @@ npm run build && npm run check:links
 
 | Path | What |
 |---|---|
-| `src/config.ts` | Site name, pen name, book title, `noindex` switch. Change names here only. |
+| `src/config.ts` | Site name and header brand, author, book title, `noindex` and `preview` switches. Change names here only. |
 | `src/layouts/Base.astro` | Head (SEO, canonical, CSP meta, JSON-LD), header, footer notices |
 | `src/pages/` | One file per page. `b/1/[ch].astro` renders every chapter companion at the permanent `/b/1/NN/` addresses used by the book's QR codes |
 | `scripts/build_companions.py` | Generates `src/data/companions.json` (all chapter companions) from the newest chapter + online-extras drafts, merged with `src/data/companion-overrides.json`. Holds any answer with `[VERIFY]` or a question/answer count mismatch; see `scripts/companions-report.txt` |
@@ -43,10 +43,11 @@ npm run build && npm run check:links
 - **Companions hold Q&As and answer keys only.** No chapter text (KDP Select exclusivity) and no QA/UAT test tables (paid course material).
 - **Rebuild companions in one run** when chapters are frozen: `python3 scripts/build_companions.py <project-files folder>` (default `/mnt/project-files`) then `npm run build`.
 
-## When the custom domain is bought
+## Custom domain: healthcareedihub.com
 
-1. Add `public/CNAME` containing the domain.
-2. In `.github/workflows/deploy.yml`, set `SITE_URL=https://<domain>` and `BASE_PATH=/` as env vars on the build step.
-3. In `src/config.ts`, set `noindex: false`.
-4. In repo Settings > Pages, enter the custom domain and tick **Enforce HTTPS**.
-5. Only after that, generate the book's QR codes (they must use the custom domain, never `github.io`).
+- Registered on Amazon Route 53 (Dec 10, 2026; auto-renew on). DNS lives in the Route 53 hosted zone.
+- Apex A/AAAA records point to the GitHub Pages IPs; `www` is a CNAME to `robintheancient.github.io`.
+- The domain is set in repo Settings > Pages (`public/CNAME` is kept for reference; an Actions deploy ignores it) and verified in the account's Pages settings to block takeover.
+- `astro.config.mjs` defaults to `https://healthcareedihub.com` with base `/`. Old `github.io/edi-knowledge-hub/` links redirect.
+- After Enforce HTTPS is on: set `noindex: false` in `src/config.ts`.
+- QR codes must use the custom domain, never `github.io`.
