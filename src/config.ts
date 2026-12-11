@@ -9,8 +9,8 @@ export const SITE = {
   bookSubtitle: 'A Payer-Side Guide to Enrollment, Claims Adjudication, and Payment',
   // Leave empty until the address exists; pages then say "coming soon".
   contactEmail: '',
-  // false = search engines may index (custom domain is live).
-  noindex: false,
+  // Flip to false once Enforce HTTPS is on for healthcareedihub.com.
+  noindex: true,
   // Shows the Preview badge and "content in draft" notice while the book is unpublished.
   preview: true,
   lastReviewed: '2026-12-10',

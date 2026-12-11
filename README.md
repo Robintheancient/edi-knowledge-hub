@@ -47,6 +47,7 @@ npm run build && npm run check:links
 
 - Registered on Amazon Route 53 (Dec 10, 2026; auto-renew on). DNS lives in the Route 53 hosted zone.
 - Apex A/AAAA records point to the GitHub Pages IPs; `www` is a CNAME to `robintheancient.github.io`.
-- The domain is set in repo Settings > Pages (Actions deploy, so no `public/CNAME` file) and verified in the account's Pages settings to block takeover.
+- The domain is set in repo Settings > Pages (`public/CNAME` is kept for reference; an Actions deploy ignores it) and verified in the account's Pages settings to block takeover.
 - `astro.config.mjs` defaults to `https://healthcareedihub.com` with base `/`. Old `github.io/edi-knowledge-hub/` links redirect.
+- After Enforce HTTPS is on: set `noindex: false` in `src/config.ts`.
 - QR codes must use the custom domain, never `github.io`.
