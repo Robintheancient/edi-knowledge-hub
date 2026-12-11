@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { SITE } from '../config';
+import LogoMark from '../components/LogoMark.astro';
 import { u } from '../lib/url';
 
 interface Crumb { name: string; path: string }
@@ -82,7 +83,7 @@ const csp = [
   <meta property="og:image" content={new URL(u('/og-default.png'), Astro.site).href} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="U.S. Healthcare EDI & Payer Operations: follow one claim from enrollment to payment, in plain English and in X12." />
+  <meta property="og:image:alt" content="HealthcareEDIHub logo and tagline: From enrollment to payment. Healthcare EDI, explained." />
   <meta name="twitter:card" content="summary_large_image" />
   {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 </head>
@@ -90,9 +91,15 @@ const csp = [
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <div>
-        <a class="brand" href={u('/')} aria-label={`${SITE.name} home`}>{SITE.brand[0]}<span>{SITE.brand[1]}</span>{SITE.brand[2]}</a>
-        {SITE.preview && <a class="preview-badge" href={u('/about/#preview')} title="Preview site: content is in draft and may change before the book is published.">Preview</a>}
+      <div class="brand-block">
+        <a class="brand-logo" href={u('/')} tabindex="-1" aria-hidden="true"><LogoMark size={40} /></a>
+        <div class="brand-text">
+          <a class="wordmark" href={u('/')} aria-label={`${SITE.name} home`}>{SITE.brand[0]}<span>{SITE.brand[1]}</span>{SITE.brand[2]}</a>
+          <div class="brand-sub">
+            <span class="brand-tagline">{SITE.headerTagline}</span>
+            {SITE.preview && <a class="preview-badge" href={u('/about/#preview')} title="Preview site: content is in draft and may change before the book is published.">Preview</a>}
+          </div>
+        </div>
       </div>
       <nav class="site-nav wide" aria-label="Main">
         <ul>
