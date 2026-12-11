@@ -91,8 +91,8 @@ const csp = [
   <header class="site-header">
     <div class="wrap">
       <div>
-        <a class="brand" href={u('/')}>{SITE.name.split(' ')[0]} <span>{SITE.name.split(' ').slice(1).join(' ')}</span></a>
-        {SITE.noindex && <a class="preview-badge" href={u('/about/#preview')} title="Preview site: content is in draft and may change before the book is published.">Preview</a>}
+        <a class="brand" href={u('/')} aria-label={`${SITE.name} home`}>{SITE.brand[0]}<span>{SITE.brand[1]}</span>{SITE.brand[2]}</a>
+        {SITE.preview && <a class="preview-badge" href={u('/about/#preview')} title="Preview site: content is in draft and may change before the book is published.">Preview</a>}
       </div>
       <nav class="site-nav wide" aria-label="Main">
         <ul>

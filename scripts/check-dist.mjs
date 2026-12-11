@@ -29,7 +29,7 @@ for (const f of files) {
 }
 // Internal links: every href/src under the base path must resolve to a built
 // file, and every #fragment must match an id on the target page.
-const base = (process.env.BASE_PATH ?? '/edi-knowledge-hub').replace(/\/$/, '');
+const base = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
 const ids = new Map();
 const idsOf = (file) => {
   if (!ids.has(file)) {
