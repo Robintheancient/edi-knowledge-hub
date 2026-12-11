@@ -7,6 +7,8 @@ export const SITE = {
   headerTagline: 'From enrollment to payment. Healthcare EDI, explained.',
   tagline: 'Follow one claim from inside the health plan, in plain English and in X12.',
   author: 'Mohan Bhupathiraju',
+  // Copyright holder and site operator (author stays the byline).
+  owner: 'Indusvector LLC',
   bookTitle: 'U.S. Healthcare EDI & Payer Operations',
   bookSubtitle: 'A Payer-Side Guide to Enrollment, Claims Adjudication, and Payment',
   // Leave empty until the address exists; pages then say "coming soon".

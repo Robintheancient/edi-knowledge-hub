@@ -8,6 +8,7 @@ import Term from '../components/Term.astro';
 const ld = [{
   '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name,
   url: new URL(u('/'), Astro.site).href, description: SITE.tagline,
+  publisher: { '@type': 'Organization', name: SITE.owner }, copyrightHolder: { '@type': 'Organization', name: SITE.owner },
 }];
 ---
 <Base title={SITE.name} description="Learn U.S. healthcare EDI from inside the health plan: enrollment, eligibility, prior authorization, claims, adjudication and payment, in plain English and in X12." jsonLd={ld}>

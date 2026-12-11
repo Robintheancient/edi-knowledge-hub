@@ -34,7 +34,7 @@ npm run build && npm run check:links
 2. **No X12 implementation-guide text.** Element IDs and code values may appear when explained in our own words (decision 2026-12-10, same rule as the print book). Never copy guide wording, tables or descriptions.
 3. **No CPT/CDT descriptors.** Code numbers only, used for illustration.
 4. **Synthetic data only.** Every person, organization, ID and file is fictional.
-5. No open-source licence is granted: all content is © the author, all rights reserved.
+5. No open-source licence is granted: all content is © Indusvector LLC (`SITE.owner`), all rights reserved. The author byline stays Mohan Bhupathiraju.
 
 ## Decisions
 
