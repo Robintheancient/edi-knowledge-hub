@@ -4,7 +4,7 @@ export const SITE = {
   // Header logo: three parts, middle one in the accent color.
   brand: ['Healthcare', 'EDI', 'Hub'] as const,
   // Short line under the header logo (hidden on narrow phones).
-  headerTagline: 'From enrollment to payment. Healthcare EDI, explained.',
+  headerTagline: 'From enrollment to payment. Healthcare EDI, decoded.',
   tagline: 'Follow one claim from inside the health plan, in plain English and in X12.',
   author: 'Mohan Bhupathiraju',
   // Copyright holder and site operator (author stays the byline).
