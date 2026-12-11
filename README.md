@@ -1,4 +1,4 @@
-# edi-knowledge-hub
+# healthcareedihub
 
 Source for the book's website and knowledge hub: payer-side U.S. healthcare EDI, in plain English and X12.
 
@@ -8,7 +8,7 @@ Static site built with [Astro](https://astro.build), deployed to GitHub Pages by
 
 ```bash
 npm ci
-npm run dev        # http://localhost:4321/edi-knowledge-hub/
+npm run dev        # http://localhost:4321/
 npm run build && npm run check:links
 ```
 
