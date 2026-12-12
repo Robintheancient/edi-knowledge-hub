@@ -7,6 +7,8 @@ export const SITE = {
   headerTagline: 'From enrollment to payment. Healthcare EDI, decoded.',
   tagline: 'Follow one claim from inside the health plan, in plain English and in X12.',
   author: 'Mohan Bhupathiraju',
+  // Author bio, verbatim from Mohan (2026-12-11). Shown on About and Book pages.
+  authorBio: "Mohan Bhupathiraju has spent two decades in U.S. healthcare payer IT—across software quality, project delivery, and collaboration with operations teams—testing and delivering end-to-end member enrollment, claims adjudication, and payment workflows. His background spans more than a dozen payers—including national carriers, Blue Cross Blue Shield organizations, Medicare Advantage and Medicaid managed care plans, and dental insurers—alongside payer technology vendors. A veteran of the HIPAA 5010 and ICD-10 migrations, he holds PMP, PMI-ACP, and AHIP credentials.",
   // Copyright holder and site operator (author stays the byline).
   owner: 'Indusvector LLC',
   bookTitle: 'U.S. Healthcare EDI & Payer Operations',

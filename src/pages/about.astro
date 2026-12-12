@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { u } from '../lib/url';
+const ld = [{ '@context': 'https://schema.org', '@type': 'Person', name: SITE.author, description: SITE.authorBio, worksFor: { '@type': 'Organization', name: SITE.owner } }];
 ---
-<Base title="About" description={`About ${SITE.name} and its author: payer-side healthcare EDI explained from inside the health plan.`} crumbs={[{ name: 'About', path: '/about/' }]}>
+<Base jsonLd={ld} title="About" description={`About ${SITE.name} and its author: payer-side healthcare EDI explained from inside the health plan.`} crumbs={[{ name: 'About', path: '/about/' }]}>
   <div class="page">
     <h1>About this site</h1>
     <p class="lede">{SITE.name} explains U.S. healthcare EDI from inside the health plan: how enrollment, eligibility, prior authorization, claims, adjudication, payment and encounter reporting really work, and how the X12 transactions carry them.</p>
-    <p>The author, {SITE.author}, has spent more than twenty years in U.S. healthcare insurance technology, across national and regional payers, working on claims adjudication, enrollment and healthcare EDI.</p>
+    <h2 id="author">About the author</h2>
+    <p>{SITE.authorBio}</p>
     <h2 id="preview">Preview status</h2>
     <p>This site is a preview. Content is in draft and may change before the book is published{SITE.noindex ? ', and search engines are asked not to index it yet' : ''}. Corrections are logged on the <a href={u('/changes/')}>changes page</a>.</p>
     <h2>How the content is made</h2>
