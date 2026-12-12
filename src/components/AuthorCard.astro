@@ -1,0 +1,8 @@
+---
+import { SITE } from '../config';
+import { u } from '../lib/url';
+---
+<div class="author-card">
+  <img src={u('/mohan-bhupathiraju.webp')} width="480" height="640" alt={`${SITE.author}, author of ${SITE.bookTitle}`} loading="lazy" decoding="async" />
+  <p>{SITE.authorBio}</p>
+</div>
