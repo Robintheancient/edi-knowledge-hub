@@ -1,0 +1,41 @@
+---
+// Accessible HTML bar chart: horizontal (rows) or vertical (columns).
+// Values are direct-labeled; a data table sits under each chart for screen readers and copy/paste.
+interface Bar { label: string; value: number; display: string; highlight?: boolean }
+interface Props { id: string; num: string; title: string; bars: Bar[]; caption: string; unit: string; orient?: 'h' | 'v'; max?: number }
+const { id, num, title, bars, caption, unit, orient = 'h', max } = Astro.props;
+const top = max ?? Math.max(...bars.map((b) => b.value));
+const pct = (v: number) => `${Math.max(1.5, (v / top) * 100).toFixed(2)}%`;
+---
+<figure class={`rchart ${orient}`} id={id} aria-labelledby={`${id}-t`}>
+  <div class="rchart-num">Figure {num}</div>
+  <div class="rchart-title" id={`${id}-t`}>{title}</div>
+  {orient === 'h' ? (
+    <ul class="hbars" role="list">
+      {bars.map((b) => (
+        <li class={b.highlight ? 'hi' : undefined}>
+          <span class="hb-label">{b.label}</span>
+          <span class="hb-track" aria-hidden="true"><span class="hb-bar" style={`width:${pct(b.value)}`} title={`${b.label}: ${b.display}`}></span></span>
+          <span class="hb-val">{b.display}</span>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="vbars" role="list">
+      {bars.map((b) => (
+        <li class={b.highlight ? 'hi' : undefined}>
+          <span class="vb-col"><span class="vb-val">{b.display}</span><span class="vb-bar" style={`height:${pct(b.value)}`} title={`${b.label}: ${b.display}`}></span></span>
+          <span class="vb-label">{b.label}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <figcaption>{caption}</figcaption>
+  <details class="rchart-data">
+    <summary>Show data table</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">{orient === 'v' ? 'Index edition' : 'Item'}</th><th scope="col">{unit}</th></tr></thead>
+      <tbody>{bars.map((b) => <tr><td>{b.label}</td><td>{b.display}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+</figure>

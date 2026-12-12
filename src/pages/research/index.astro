@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import { u } from '../../lib/url';
+import { articles } from '../../data/research';
+---
+<Base title="Research" description="Free research on U.S. healthcare EDI and payer operations: transaction trends, automation economics and rule changes, checked against primary sources." crumbs={[{ name: 'Research', path: '/research/' }]}>
+  <div class="page">
+    <div class="kicker">Free articles</div>
+    <h1>Research</h1>
+    <p class="lede">Free, dated analysis of what is changing in payer EDI and why it matters to the people who run it. Every number links to its primary source.</p>
+    <ul class="article-list">
+      {articles.map((a) => (
+        <li>
+          <div class="kicker">{a.kicker} · <time datetime={a.date}>{a.dateLabel}</time></div>
+          <h2><a href={u(a.path)}>{a.title}</a></h2>
+          <p>{a.blurb}</p>
+          <a href={u(a.path)}>Read the article <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ul>
+    <h2>Get new articles by email</h2>
+    <SignupForm interest="research" label="Your email" button="Subscribe" />
+  </div>
+</Base>
