@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/url';
+import { playbooks } from '../data/playbooks';
+
+const items = [
+  { icon: 'open-book', title: 'Prologue: Follow One Claim', href: '/book/prologue/', tag: 'Free sample chapter', text: 'One MRI claim, seven hand-offs, and the difference between a rejected claim and a denied claim.' },
+  { icon: 'wrench', title: 'Troubleshooting playbooks', href: '/playbooks/', tag: `${playbooks.length} playbooks`, text: 'Start from the symptom you can see, walk the checks in order, and find who acts next.' },
+  { icon: 'layers', title: 'Chapter companions', href: '/b/', tag: 'Chapters 1–20', text: 'Practice answer keys and interview questions for every chapter of the book.' },
+  { icon: 'az', title: 'Glossary', href: '/glossary/', tag: 'Plain English', text: 'Short definitions of the EDI and payer terms used across the site.' },
+  { icon: 'target', title: 'More practice', href: '/b/1/practice/', tag: 'Trace exercises', text: 'Trace a claim problem end to end, then check every chapter\'s answers.' },
+] as const;
+---
+<Base title="Free resources" description="Free healthcare EDI resources from the payer side: a sample chapter, troubleshooting playbooks, chapter companions, a glossary and practice exercises. No email needed." crumbs={[{ name: 'Free resources', path: '/free/' }]}>
+  <div class="page wide">
+    <div class="kicker">Free · no email needed</div>
+    <h1>Free resources</h1>
+    <p class="lede">Everything here is free to read. Start with the Prologue for the big picture, or jump to a playbook when you have a problem in front of you.</p>
+    <div class="tiles">
+      {items.map((i) => (
+        <a class="tile" href={u(i.href)}>
+          <span class="tile-icon"><Icon name={i.icon} /></span>
+          <span class="tile-body"><h2 class="tile-title">{i.title}</h2><span class="tile-text">{i.text}</span><span class="tag a">{i.tag}</span></span>
+        </a>
+      ))}
+    </div>
+    <h2>Popular playbooks</h2>
+    <ul>{playbooks.slice(0, 4).map((p) => <li><a href={u(p.path)}>{p.title}</a></li>)}</ul>
+  </div>
+</Base>

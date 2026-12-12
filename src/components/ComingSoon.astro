@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupForm from './SignupForm.astro';
+import { u } from '../lib/url';
+interface Props { title: string; path: string; description: string; kicker: string; lede: string; points: string[]; interest: string; meanwhile?: { text: string; href: string }[] }
+const { title, path, description, kicker, lede, points, interest, meanwhile = [
+  { text: 'Read the free Prologue', href: '/book/prologue/' },
+  { text: 'Try a troubleshooting playbook', href: '/playbooks/' },
+] } = Astro.props;
+---
+<Base title={title} description={description} crumbs={[{ name: title, path }]}>
+  <div class="page">
+    <div class="kicker">{kicker} <span class="tag soon">Coming soon</span></div>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+    <h2>What to expect</h2>
+    <ul>{points.map((p) => <li>{p}</li>)}</ul>
+    <SignupForm interest={interest} />
+    <h2>Meanwhile, start free</h2>
+    <ul>{meanwhile.map((m) => <li><a href={u(m.href)}>{m.text}</a></li>)}</ul>
+  </div>
+</Base>
