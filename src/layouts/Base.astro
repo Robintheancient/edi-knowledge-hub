@@ -49,11 +49,11 @@ const ld = [...breadcrumbLd, ...jsonLd];
 // frame-ancestors and report-uri are ignored in meta; they move to real headers on AWS.
 const csp = [
   "default-src 'self'",
-  "script-src 'self'",
+  SITE.gaId ? "script-src 'self' https://*.googletagmanager.com" : "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  SITE.gaId ? "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com" : "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  SITE.gaId ? "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -73,6 +73,7 @@ const csp = [
   {SITE.noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="author" content={SITE.author} />
   <meta name="theme-color" content="#0c1b2a" />
+  {SITE.gaId && <script is:inline src={u('/js/ga.js')} data-ga-id={SITE.gaId} async></script>}
   <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   <link rel="sitemap" href={u('/sitemap.xml')} />
   <meta property="og:type" content={ogType} />

@@ -18,4 +18,7 @@ export const SITE = {
   // Shows the Preview badge and "content in draft" notice while the book is unpublished.
   preview: true,
   lastReviewed: '2026-12-10',
+  // Google Analytics 4 measurement ID ('' turns analytics off site-wide).
+  gaId: 'G-K5Q6R3XDTB',
+  privacyUpdated: '2026-12-12',
 };

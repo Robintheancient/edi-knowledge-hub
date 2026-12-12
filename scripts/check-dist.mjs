@@ -24,6 +24,7 @@ for (const f of files) {
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${f}: missing <title>`);
   if (!/<meta name="description" content="[^"]{50,}"/.test(html)) errors.push(`${f}: missing or short meta description`);
   if (!f.endsWith('404.html') && !/<link rel="canonical"/.test(html)) errors.push(`${f}: missing canonical`);
+  // Third-party scripts are banned; Google Analytics loads only through first-party /js/ga.js.
   if (/<script(?![^>]*type="application\/ld\+json")[^>]*src="https?:/i.test(html)) errors.push(`${f}: third-party script`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) errors.push(`${f}: <img> without alt`);
 }

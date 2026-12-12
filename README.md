@@ -39,7 +39,7 @@ npm run build && npm run check:links
 ## Decisions
 
 - **System fonts on purpose.** No web fonts ship: zero font downloads and the fastest first paint. The plan's named fonts (Space Grotesk, Inter, JetBrains Mono) are dropped.
-- **No analytics in Phase 0.** The Phase 0 gate (four of five test readers find the right answer unaided) is measured in five in-person reader sessions.
+- **Google Analytics 4** (since 2026-12-12): `SITE.gaId` in `src/config.ts` (empty string turns it off). Loaded from first-party `public/js/ga.js` (CSP allows only Google's tag and collection hosts); Google signals and ad personalization off; skipped for Global Privacy Control and for the opt-out button on /privacy/. Disclosed on the Privacy page.
 - **Companions hold Q&As and answer keys only.** No chapter text (KDP Select exclusivity) and no QA/UAT test tables (paid course material).
 - **Rebuild companions in one run** when chapters are frozen: `python3 scripts/build_companions.py <project-files folder>` (default `/mnt/project-files`) then `npm run build`.
 
