@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config';
 import { u } from '../../lib/url';
+import { events } from '../../data/jane';
+import Term from '../../components/Term.astro';
 
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Book', name: SITE.bookTitle, alternativeHeadline: SITE.bookSubtitle,
@@ -48,6 +50,32 @@ import AuthorCard from '../../components/AuthorCard.astro';
     </ul>
 
     <div class="notice"><b>Online companions for every chapter.</b> Practice answer keys and interview questions live in the <a href={u('/b/')}>chapter companions</a>, linked by a QR code in each chapter. The paperback prints in black and white; color versions of the figures will be added online as chapters are finalized.</div>
+
+    <h2 id="investigate">The running case: why was Jane's claim rejected, then denied?</h2>
+    <p>The book follows one fictional member, Jane Rivera, through two different "no" answers from two different places in the health plan. Open any date to see what happened, why it mattered, the evidence, and who acted next.</p>
+    <div class="timeline">
+      {events.map((e) => (
+        <details class={`tl ${e.outcome}`} id={`tl-${e.id}`}>
+          <summary><span class="tl-date">{e.date}</span><span class="tl-label">{e.label}</span></summary>
+          <dl>
+            <dt>What happened</dt><dd>{e.happened}</dd>
+            <dt>Why it matters</dt><dd>{e.impact}</dd>
+            <dt>Evidence</dt><dd>{e.evidence}</dd>
+            <dt>Who acts next</dt><dd>{e.next}</dd>
+            <dt>Where to learn more</dt><dd>{e.chapters}{e.link && <> · <a href={u(e.link.href)}>{e.link.text}</a></>}</dd>
+          </dl>
+        </details>
+      ))}
+    </div>
+
+    <h2 id="try-it">Try it: 30 seconds</h2>
+    <div class="demo">
+      <p class="demo-q"><b>An employer's enrollment file got a <Term slug="999" /> "accepted." Two days later the member still isn't covered. What do you check first?</b></p>
+      <details class="opt best"><summary>A. The payer's enrollment exception report</summary><p><b>Best first check.</b> The 999 only says the file passed format checks. The <Term slug="exception-report">exception report</Term> shows whether this member was held, and why. In Jane's case it showed her plan wasn't set up for her group for the new year. <a href={u('/playbooks/999-accepted-member-not-loaded/')}>See the playbook</a></p></details>
+      <details class="opt"><summary>B. Ask the employer to resend the file</summary><p><b>Not yet.</b> The file already arrived and was accepted. Resending can create duplicates and won't fix a setup problem inside the payer.</p></details>
+      <details class="opt"><summary>C. Check the remittance (835)</summary><p><b>Wrong stage.</b> The 835 explains claim payments. Enrollment comes long before any claim.</p></details>
+      <details class="opt"><summary>D. Ask the provider for a claim</summary><p><b>Doesn't help.</b> A claim for an unloaded member will just be rejected as "member not found."</p></details>
+    </div>
 
     <h2>Contents at a glance</h2>
     <div class="table-wrap"><table class="stack">

@@ -18,20 +18,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const path = Astro.url.pathname;
 
+// `match` = extra sections that light up the same menu item.
 const nav = [
+  { name: 'Free resources', path: '/free/', match: ['/book/prologue/', '/playbooks/', '/b/', '/glossary/'] },
+  { name: 'Research', path: '/research/' },
+  { name: 'Courses', path: '/courses/' },
+  { name: 'Premium Library', path: '/library/' },
   { name: 'Book', path: '/book/' },
-  { name: 'Prologue', path: '/book/prologue/' },
-  { name: 'Playbooks', path: '/playbooks/' },
-  { name: 'Companions', path: '/b/' },
-  { name: 'Glossary', path: '/glossary/' },
   { name: 'About', path: '/about/' },
 ];
+const cta = { name: 'Corporate training', path: '/corporate-training/' };
 
 // Highlight only the most specific nav item that matches this page.
 const active = nav
-  .map((n) => u(n.path))
-  .filter((p) => path.startsWith(p))
-  .sort((a, b) => b.length - a.length)[0];
+  .flatMap((n) => [n.path, ...(n.match ?? [])].map((m) => ({ item: u(n.path), m: u(m) })))
+  .filter((x) => path.startsWith(x.m))
+  .sort((a, b) => b.m.length - a.m.length)[0]?.item;
 
 const breadcrumbLd = crumbs.length
   ? [{
@@ -56,7 +58,8 @@ const csp = [
   SITE.gaId ? "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  // Sign-up forms post straight to Kit once a form ID is set in config.
+  SITE.signup.formId ? "form-action 'self' https://app.kit.com https://app.convertkit.com" : "form-action 'self'",
   'upgrade-insecure-requests',
 ].join('; ');
 ---
@@ -107,6 +110,7 @@ const csp = [
           {nav.map((n) => (
             <li><a href={u(n.path)} aria-current={u(n.path) === active ? 'page' : undefined}>{n.name}</a></li>
           ))}
+          <li><a class="nav-cta" href={u(cta.path)} aria-current={path.startsWith(u(cta.path)) ? 'page' : undefined}>{cta.name} <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
       <nav class="site-nav mobile" aria-label="Main">
@@ -116,6 +120,7 @@ const csp = [
             {nav.map((n) => (
               <li><a href={u(n.path)} aria-current={u(n.path) === active ? 'page' : undefined}>{n.name}</a></li>
             ))}
+            <li><a class="nav-cta" href={u(cta.path)}>{cta.name}</a></li>
           </ul>
         </details>
       </nav>
