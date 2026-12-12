@@ -266,3 +266,8 @@ ol.comp-list .num { flex: none; width: 32px; height: 32px; border-radius: 50%; b
   .brand-block { gap: 7px; }
   .site-nav.mobile summary { padding: 8px 10px; font-size: 14px; }
 }
+/* Author card: photo beside the bio, cropped to the text height (no gap below) */
+.author-card { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: stretch; }
+.author-card img { width: 200px; height: 100%; min-height: 220px; object-fit: cover; object-position: 50% 25%; border-radius: 10px; display: block; }
+.author-card p { margin: 0; }
+@media (max-width: 520px) { .author-card { grid-template-columns: 1fr; } .author-card img { width: 150px; height: auto; min-height: 0; aspect-ratio: 3 / 4; } }

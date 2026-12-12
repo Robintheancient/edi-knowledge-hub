@@ -18,6 +18,7 @@ const parts = [
   ['VII · Government reporting', '18–19', 'Medicare Advantage and Medicaid encounters'],
   ['VIII · Modern context', '20 + capstone', 'APIs and FHIR, then a full trace of a claim problem'],
 ];
+import AuthorCard from '../../components/AuthorCard.astro';
 ---
 <Base title="The book" description={`${SITE.bookTitle}: ${SITE.bookSubtitle}. Contents, a free sample chapter and online companions.`} crumbs={[{ name: 'Book', path: '/book/' }]} jsonLd={ld} ogType="book">
   <div class="page">
@@ -61,6 +62,6 @@ const parts = [
       <li><b>Career changers and interview preppers:</b> every chapter has an online interview Q&amp;A.</li>
     </ul>
     <h2 id="author">About the author</h2>
-    <p>{SITE.authorBio}</p>
+    <AuthorCard />
   </div>
 </Base>
