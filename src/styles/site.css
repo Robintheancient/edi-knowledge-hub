@@ -345,3 +345,29 @@ form.signup.dark .signup-note a { color: var(--a-dark); }
 @media (max-width: 760px) { .signup-band { grid-template-columns: 1fr; padding: 20px; } }
 .tiles.hub { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 @media (min-width: 1060px) { .tiles.hub { grid-template-columns: repeat(5, 1fr); } }
+/* Home "Explore the hub": four columns, large icons, no boxes (Mohan's reference) */
+ul.hub-row { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+ul.hub-row li { padding: 4px 26px 8px; border-left: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; }
+ul.hub-row li:first-child { padding-left: 0; border-left: 0; }
+.hub-icon { color: var(--navy); margin-bottom: 14px; }
+.page ul.hub-row h3 { margin: 0 0 8px; font-size: 23px; line-height: 1.2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.page ul.hub-row h3 .tag { font-size: 10.5px; }
+ul.hub-row p { margin: 0 0 12px; font-size: 16px; color: var(--soft); }
+a.hub-link { margin-top: auto; font: 700 16.5px var(--font-head); text-decoration: none; padding: 8px 0; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+a.hub-link span { transition: transform .15s; }
+a.hub-link:hover { text-decoration: underline; }
+a.hub-link:hover span { transform: translateX(3px); }
+@media (max-width: 900px) {
+  ul.hub-row { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  ul.hub-row li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 520px) {
+  ul.hub-row { grid-template-columns: 1fr; row-gap: 0; }
+  ul.hub-row li { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
+  ul.hub-row li:first-child { border-top: 0; padding-top: 4px; }
+}
+.hub-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.hub-foot .tag { font-size: 10.5px; }
+.hub-top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.hub-top .hub-icon { margin-bottom: 0; }
+.hub-top .tag { font-size: 10.5px; margin-bottom: 4px; }

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroArt from '../components/HeroArt.astro';
-import Icon from '../components/Icon.astro';
+import HubIcon from '../components/HubIcon.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { SITE } from '../config';
 import { u } from '../lib/url';
@@ -12,11 +12,10 @@ const ld = [{
   publisher: { '@type': 'Organization', name: SITE.owner }, copyrightHolder: { '@type': 'Organization', name: SITE.owner },
 }];
 const tiles = [
-  { icon: 'gift', title: 'Free resources', href: '/free/', text: 'Sample chapter, troubleshooting playbooks, chapter companions and a glossary.', tag: 'Free now', cls: 'a' },
-  { icon: 'research', title: 'Research', href: '/research/', text: 'Dated articles on rule changes and failure patterns in payer EDI.', tag: 'Coming soon', cls: 'soon' },
-  { icon: 'play', title: 'Courses', href: '/courses/', text: 'Self-paced video courses from enrollment to payment.', tag: 'Coming soon', cls: 'soon' },
-  { icon: 'library', title: 'Premium Library', href: '/library/', text: 'Field guides, lab packs and reusable test scenarios.', tag: 'Coming soon', cls: 'soon' },
-  { icon: 'book', title: 'The book', href: '/book/', text: 'U.S. Healthcare EDI & Payer Operations, with one running case.', tag: 'In progress', cls: 'b' },
+  { icon: 'free', title: 'Free resources', href: '/free/', text: 'Sample chapter, troubleshooting playbooks, chapter companions and a glossary.', link: 'Browse free resources' },
+  { icon: 'courses', title: 'Courses', href: '/courses/', text: 'Practical, step-by-step video courses to build real-world EDI and payer skills.', link: 'Explore courses', soon: true },
+  { icon: 'library', title: 'Premium Library', href: '/library/', text: 'In-depth field guides, lab packs and test scenarios for practitioners.', link: "See what's inside", soon: true },
+  { icon: 'book', title: 'The book', href: '/book/', text: 'The complete guide to healthcare EDI, from enrollment to payment.', link: 'Learn about the book' },
 ] as const;
 ---
 <Base title={SITE.name} description="Learn U.S. healthcare EDI from inside the health plan: enrollment, eligibility, prior authorization, claims, adjudication and payment, in plain English and in X12." jsonLd={ld}>
@@ -35,14 +34,16 @@ const tiles = [
 
   <div class="page wide">
     <h2 id="explore">Explore the hub</h2>
-    <div class="tiles hub">
+    <ul class="hub-row">
       {tiles.map((t) => (
-        <a class:list={['tile', t.cls]} href={u(t.href)}>
-          <span class="tile-icon"><Icon name={t.icon} /></span>
-          <span class="tile-body"><h3 class="tile-title">{t.title}</h3><span class="tile-text">{t.text}</span><span class:list={['tag', t.cls]}>{t.tag}</span></span>
-        </a>
+        <li>
+          <div class="hub-top"><HubIcon name={t.icon} />{'soon' in t && t.soon && <span class="tag soon">Coming soon</span>}</div>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+          <a class="hub-link" href={u(t.href)}>{t.link} <span aria-hidden="true">→</span></a>
+        </li>
       ))}
-    </div>
+    </ul>
 
     <h2>Built for two kinds of reader</h2>
     <div class="cards">
